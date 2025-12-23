@@ -1,0 +1,5918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MyGurukul - A modern learning platform for students and teachers"
+    />
+    <title>MyGurukul - Learning Platform</title>
+    <link rel="icon" type="image/x-icon" href="../img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Fredoka+One&family=Comic+Neue:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-container">
+        <a
+          href="../index.html"
+          class="logo-container"
+          aria-label="Go to MyItihas homepage"
+        >
+          <img
+            src="../img/logo.png"
+            alt="MyItihas Logo"
+            class="logo-img"
+            onerror="this.style.display='none'"
+          />
+          <span class="brand-name">MyGurukul</span>
+        </a>
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+        <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+          <button
+            class="mobile-menu-close"
+            id="mobileMenuClose"
+            aria-label="Close menu"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <a href="#" class="nav-link" data-view="dashboard" id="navDashboard"
+            >Dashboard</a
+          >
+          <a href="#" class="nav-link" data-view="courses" id="navCourses"
+            >My Courses</a
+          >
+          <a
+            href="#"
+            class="nav-link"
+            data-view="studentInbox"
+            id="navInbox"
+            style="display: none"
+            >Inbox</a
+          >
+          <a href="#" class="nav-link" data-view="progress" id="navProgress"
+            >Progress</a
+          >
+          <button
+            class="nav-link btn-logout"
+            id="btnLogout"
+            style="display: none"
+          >
+            Logout
+          </button>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle menu"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="mainContent">
+      <!-- School Selector View -->
+      <div
+        class="view-container"
+        id="viewSchoolSelector"
+        data-view="schoolSelector"
+      >
+        <div class="container">
+          <div class="school-selector-header">
+            <h1>Welcome to MyGurukul</h1>
+            <p>Select your school to get started</p>
+          </div>
+          <div class="search-box">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="text"
+              id="schoolSearch"
+              placeholder="Search schools by name, location, or ID..."
+              aria-label="Search schools"
+              oninput="window.app?.filterSchools?.(this.value)"
+            />
+          </div>
+          <div class="section-header" style="margin-top: 1.5rem">
+            <h2>Schools</h2>
+            <button
+              class="btn-secondary"
+              id="addSchoolBtn"
+              aria-label="Add new school"
+              onclick="console.log('Button clicked!'); (window.app?.showAddSchoolModal?.() || window.openAddSchoolModal?.()); return false;"
+            >
+              + Add School
+            </button>
+          </div>
+          <div
+            class="schools-grid"
+            id="schoolsGrid"
+            role="list"
+            aria-label="List of schools"
+          >
+            <!-- Schools will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Selection View -->
+      <div
+        class="view-container hidden"
+        id="viewRoleSelection"
+        data-view="roleSelection"
+      >
+        <div class="container">
+          <div class="role-selection-header">
+            <h1>Select Your Role</h1>
+            <p id="selectedSchoolName">
+              School: <span id="schoolNameDisplay"></span>
+            </p>
+            <p
+              style="
+                margin-top: 0.5rem;
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+              "
+            >
+              📝 Manage your school below before selecting a role:
+            </p>
+            <div
+              style="
+                margin-top: 1rem;
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+              "
+            >
+              <button
+                class="btn-secondary"
+                id="addTeacherBtnRole"
+                aria-label="Add new teacher"
+                onclick="window.openModal('addTeacherModal'); return false;"
+                style="
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                "
+              >
+                + Add Teacher
+              </button>
+              <button
+                class="btn-secondary"
+                id="addClassBtnRole"
+                aria-label="Add new class"
+                onclick="window.openModal('addClassModal'); return false;"
+                style="
+                  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                  display: none;
+                "
+              >
+                + Add Class
+              </button>
+              <button
+                class="btn-secondary"
+                id="addStudentBtnRole"
+                aria-label="Add new student"
+                onclick="window.openModal('addStudentModal'); return false;"
+                style="
+                  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                  display: none;
+                "
+              >
+                + Add Student
+              </button>
+            </div>
+          </div>
+          <div class="role-cards">
+            <button
+              class="role-card"
+              id="roleStudent"
+              role="button"
+              aria-label="Login as Student"
+            >
+              <div class="role-icon">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <h2>Student</h2>
+              <p>
+                Access courses, complete assignments, and track your progress
+              </p>
+            </button>
+            <button
+              class="role-card"
+              id="roleAdmin"
+              role="button"
+              aria-label="Login as Admin"
+            >
+              <div class="role-icon">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <h2>Admin</h2>
+              <p>Head of school - Manage teachers and grant course access</p>
+            </button>
+            <button
+              class="role-card"
+              id="roleTeacher"
+              role="button"
+              aria-label="Login as Teacher"
+            >
+              <div class="role-icon">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h2>Teacher</h2>
+              <p>Create classes, enroll students, and monitor progress</p>
+            </button>
+          </div>
+          <button
+            class="btn-secondary"
+            id="backToSchools"
+            aria-label="Go back to school selection"
+          >
+            ← Back to Schools
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Dashboard View -->
+      <div
+        class="view-container hidden"
+        id="viewStudentDashboard"
+        data-view="studentDashboard"
+      >
+        <div class="container">
+          <div class="dashboard-header">
+            <div>
+              <h1>Welcome back, <span id="studentName">Student</span>! 👋</h1>
+              <p class="subtitle">Continue your amazing learning journey! 🚀</p>
+            </div>
+            <div
+              class="class-code-input"
+              id="classCodeSection"
+              style="display: none"
+            >
+              <input
+                type="text"
+                id="classCodeInput"
+                placeholder="Enter class code"
+                aria-label="Class code"
+              />
+              <button class="btn-primary" id="joinClassBtn">Join Class</button>
+            </div>
+          </div>
+          <!-- Full Calendar View -->
+<div class="view-container hidden" id="viewFullCalendar" data-view="fullCalendar">
+  <div class="container">
+    <div class="section-header">
+      <h2>📅 Full Learning Calendar</h2>
+      <button
+  class="btn-secondary nav-link"
+  data-view="studentDashboard"
+>
+  ← Back to Dashboard
+</button>
+
+    </div>
+
+    <div class="streak-calendar" id="fullCalendarContainer">
+      <!-- Full calendar will load here -->
+    </div>
+  </div>
+</div>
+
+
+          <!-- XP & Level System -->
+          <div class="xp-container" id="xpContainer">
+            <div class="xp-header">
+              <div class="xp-info">
+                <div class="level-badge" id="levelBadge">Level 1</div>
+                <div class="xp-amount" id="xpAmount">0 XP</div>
+              </div>
+              <div
+                class="streak-container"
+                id="streakContainer"
+                style="display: none"
+              >
+                <div class="streak-number" id="streakNumber">0</div>
+                <div class="streak-label">Day Streak 🔥</div>
+                <div class="streak-description">Keep learning every day!</div>
+              </div>
+            </div>
+            <div class="xp-bar-wrapper">
+              <div class="xp-bar-fill" id="xpBarFill" style="width: 0%"></div>
+              <div class="xp-progress-text" id="xpProgressText">0 / 100 XP</div>
+            </div>
+          </div>
+
+          <div class="stats-grid animate-stagger">
+            <div class="stat-card animate-fade-in-up">
+              <div class="stat-icon">📚</div>
+              <div class="stat-content">
+                <h3 id="studentCoursesCount">0</h3>
+                <p>Enrolled Courses</p>
+              </div>
+            </div>
+            <div class="stat-card animate-fade-in-up">
+              <div class="stat-icon">✅</div>
+              <div class="stat-content">
+                <h3 id="studentCompletedCount">0</h3>
+                <p>Completed Modules</p>
+              </div>
+            </div>
+            <div class="stat-card animate-fade-in-up">
+              <div class="stat-icon">🎯</div>
+              <div class="stat-content">
+                <h3 id="studentProgressPercent">0%</h3>
+                <p>Overall Progress</p>
+              </div>
+            </div>
+            <div class="stat-card animate-fade-in-up">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-content">
+                <h3 id="studentBadgesCount">0</h3>
+                <p>Badges Earned</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges Section -->
+          <section class="badges-section" style="margin-top: var(--space-3xl)">
+            <div class="section-header">
+              <h2>🏅 My Achievements</h2>
+              <button class="btn-secondary" id="viewAllBadgesBtn">
+                View All
+              </button>
+            </div>
+            <div class="badges-container" id="badgesContainer">
+              <!-- Badges will be populated by JavaScript -->
+            </div>
+          </section>
+
+          <!-- Daily Challenges & Quests -->
+          <section class="quests-section" style="margin-top: var(--space-3xl)">
+            <div class="section-header">
+              <h2>🎯 Daily Challenges & Quests</h2>
+              <button class="btn-secondary" id="refreshQuestsBtn">
+                🔄 Refresh
+              </button>
+            </div>
+            <div class="quests-container" id="questsContainer">
+              <!-- Quests will be populated by JavaScript -->
+            </div>
+          </section>
+
+          <!-- Recent Activity -->
+          <section
+            class="activity-section"
+            style="margin-top: var(--space-3xl)"
+          >
+            <div class="section-header">
+              <h2>📊 Recent Activity</h2>
+              <button class="btn-secondary" id="viewAllActivityBtn">
+                View All
+              </button>
+            </div>
+            <div class="activity-timeline" id="activityTimeline">
+              <!-- Activity items will be populated by JavaScript -->
+            </div>
+          </section>
+
+          <!-- Upcoming Deadlines -->
+          <section
+            class="deadlines-section"
+            style="margin-top: var(--space-3xl)"
+          >
+            <div class="section-header">
+              <h2>⏰ Upcoming Deadlines</h2>
+              <button class="btn-secondary" id="viewAllDeadlinesBtn">
+                View All
+              </button>
+            </div>
+            <div class="deadlines-list" id="deadlinesList">
+              <!-- Deadlines will be populated by JavaScript -->
+            </div>
+          </section>
+
+          <!-- Quick Actions -->
+          <section
+            class="quick-actions-section"
+            style="margin-top: var(--space-3xl)"
+          >
+            <div class="section-header">
+              <h2>⚡ Quick Actions</h2>
+            </div>
+            <div class="quick-actions-grid" id="quickActionsGrid">
+              <button class="quick-action-card" data-action="continue-learning">
+                <div class="quick-action-icon">📚</div>
+                <div class="quick-action-label">Continue Learning</div>
+              </button>
+              <button class="quick-action-card" data-action="take-quiz">
+                <div class="quick-action-icon">📝</div>
+                <div class="quick-action-label">Take Quiz</div>
+              </button>
+              <button class="quick-action-card" data-action="view-progress">
+                <div class="quick-action-icon">📈</div>
+                <div class="quick-action-label">View Progress</div>
+              </button>
+              <button class="quick-action-card" data-action="join-forum">
+                <div class="quick-action-icon">💬</div>
+                <div class="quick-action-label">Join Discussion</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Leaderboard Section -->
+          <section
+            class="leaderboard-section"
+            style="margin-top: var(--space-3xl)"
+          >
+            <div class="leaderboard-container" id="leaderboardContainer">
+              <div class="leaderboard-header">
+                <h3>🏆 Class Leaderboard</h3>
+                <div style="display: flex; gap: var(--space-sm)">
+                  <button class="btn-secondary" id="leaderboardFilterBtn">
+                    Filter
+                  </button>
+                  <button class="btn-secondary" id="refreshLeaderboardBtn">
+                    🔄 Refresh
+                  </button>
+                </div>
+              </div>
+              <div
+                class="leaderboard-tabs"
+                style="margin-bottom: var(--space-md)"
+              >
+                <button class="tab-btn active" data-leaderboard="class">
+                  Class
+                </button>
+                <button class="tab-btn" data-leaderboard="school">
+                  School
+                </button>
+                <button class="tab-btn" data-leaderboard="global">
+                  Global
+                </button>
+              </div>
+              <div class="leaderboard-list" id="leaderboardList">
+                <!-- Leaderboard items will be populated by JavaScript -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Rewards Shop -->
+          <section class="rewards-section" style="margin-top: var(--space-3xl)">
+            <div class="section-header">
+              <h2>🛍️ Rewards Shop</h2>
+              <div class="coins-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coinsAmount">0</span> Coins
+              </div>
+            </div>
+            <div class="rewards-grid" id="rewardsGrid">
+              <!-- Rewards will be populated by JavaScript -->
+            </div>
+          </section>
+
+          <!-- Learning Streak Calendar -->
+          <section
+            class="streak-calendar-section"
+            style="margin-top: var(--space-3xl)"
+          >
+            <div class="section-header">
+              <h2>📅 Learning Calendar</h2>
+            <button
+  class="btn-secondary nav-link"
+  data-view="fullCalendar"
+>
+  View Full Calendar
+</button>
+
+            </div>
+            <div class="streak-calendar" id="streakCalendar">
+              <!-- Calendar will be populated by JavaScript -->
+            </div>
+          </section>
+
+        
+        </div>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div
+        class="view-container hidden"
+        id="viewAdminDashboard"
+        data-view="adminDashboard"
+      >
+        <div class="container">
+          <!-- Admin Stats Overview -->
+          <div class="admin-stats-overview animate-fade-in-down">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon">👥</div>
+              <div class="admin-stat-content">
+                <h3 id="adminTeachersCount">0</h3>
+                <p>Total Teachers</p>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon">📚</div>
+              <div class="admin-stat-content">
+                <h3 id="adminCoursesCount">0</h3>
+                <p>Available Courses</p>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon">🎓</div>
+              <div class="admin-stat-content">
+                <h3 id="adminStudentsCount">0</h3>
+                <p>Total Students</p>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon">📊</div>
+              <div class="admin-stat-content">
+                <h3 id="adminActiveClasses">0</h3>
+                <p>Active Classes</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-header">
+            <div>
+              <h1>Admin Dashboard 👨‍💼</h1>
+              <p class="subtitle">Manage your school efficiently</p>
+            </div>
+          </div>
+          <div class="dashboard-tabs enhanced-tabs">
+            <button class="tab-btn active" data-tab="teachers">
+              <span class="tab-icon">👥</span>
+              <span>Manage Teachers</span>
+            </button>
+            <button class="tab-btn" data-tab="courseAccess">
+              <span class="tab-icon">🔐</span>
+              <span>Course Access</span>
+            </button>
+            <button class="tab-btn" data-tab="schoolInfo">
+              <span class="tab-icon">🏫</span>
+              <span>School Info</span>
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+              <span class="tab-icon">📊</span>
+              <span>Analytics</span>
+            </button>
+          </div>
+          <div class="tab-content active" id="tabTeachers">
+            <div class="section-header">
+              <h2>Teachers at This School</h2>
+              <button class="btn-primary" id="addTeacherBtn">
+                + Add Teacher
+              </button>
+            </div>
+            <div
+              class="teachers-list enhanced-list"
+              id="adminTeachersList"
+              role="list"
+            >
+              <!-- Teachers populated by JavaScript -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabCourseAccess">
+            <div class="section-header">
+              <h2>Grant Course Access to Teachers</h2>
+            </div>
+            <div id="courseAccessContainer">
+              <!-- Course access management -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabSchoolInfo">
+            <div class="section-header">
+              <h2>School Information</h2>
+            </div>
+            <div id="schoolInfoContainer">
+              <!-- School information -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabAdminAnalytics">
+            <div class="section-header">
+              <h2>School Analytics</h2>
+            </div>
+            <div id="adminAnalyticsContainer">
+              <!-- Analytics -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Dashboard View -->
+      <div
+        class="view-container hidden"
+        id="viewTeacherDashboard"
+        data-view="teacherDashboard"
+      >
+        <div class="container">
+          <!-- Teacher Stats Overview -->
+          <div class="teacher-stats-overview animate-fade-in-down">
+            <div class="teacher-stat-card">
+              <div class="teacher-stat-icon">📚</div>
+              <div class="teacher-stat-content">
+                <h3 id="teacherClassesCount">0</h3>
+                <p>My Classes</p>
+              </div>
+            </div>
+            <div class="teacher-stat-card">
+              <div class="teacher-stat-icon">👨‍🎓</div>
+              <div class="teacher-stat-content">
+                <h3 id="teacherStudentsCount">0</h3>
+                <p>Total Students</p>
+              </div>
+            </div>
+            <div class="teacher-stat-card">
+              <div class="teacher-stat-icon">📝</div>
+              <div class="teacher-stat-content">
+                <h3 id="teacherAssignmentsCount">0</h3>
+                <p>Assignments</p>
+              </div>
+            </div>
+            <div class="teacher-stat-card">
+              <div class="teacher-stat-icon">✅</div>
+              <div class="teacher-stat-content">
+                <h3 id="teacherAttendanceToday">0%</h3>
+                <p>Today's Attendance</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-header">
+            <div>
+              <h1>Teacher Dashboard 👩‍🏫</h1>
+              <p class="subtitle">Empower your students' learning journey</p>
+            </div>
+          </div>
+          <div class="dashboard-tabs enhanced-tabs scrollable-tabs">
+            <button class="tab-btn active" data-tab="classes">
+              <span class="tab-icon">📚</span>
+              <span>My Classes</span>
+            </button>
+            <button class="tab-btn" data-tab="students">
+              <span class="tab-icon">👨‍🎓</span>
+              <span>Students</span>
+            </button>
+            <button class="tab-btn" data-tab="pptManager">
+              <span class="tab-icon">📊</span>
+              <span>PPT Manager</span>
+            </button>
+            <button class="tab-btn" data-tab="activityGallery">
+              <span class="tab-icon">📸</span>
+              <span>Gallery</span>
+            </button>
+            <button class="tab-btn" data-tab="attendance">
+              <span class="tab-icon">✅</span>
+              <span>Attendance</span>
+            </button>
+            <button class="tab-btn" data-tab="assignments">
+              <span class="tab-icon">📝</span>
+              <span>Assignments</span>
+            </button>
+            <button class="tab-btn" data-tab="announcements">
+              <span class="tab-icon">📢</span>
+              <span>Announcements</span>
+            </button>
+            <button class="tab-btn" data-tab="forums">
+              <span class="tab-icon">💬</span>
+              <span>Forums</span>
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+              <span class="tab-icon">📈</span>
+              <span>Analytics</span>
+            </button>
+            <button class="tab-btn" data-tab="grading">
+              <span class="tab-icon">✏️</span>
+              <span>Grading</span>
+            </button>
+            <button class="tab-btn" data-tab="examGenerator">
+              <span class="tab-icon">🤖</span>
+              <span>AI Exams</span>
+            </button>
+          </div>
+          <div class="tab-content active" id="tabClasses">
+            <div class="section-header">
+              <h2>My Classes</h2>
+              <button class="btn-primary" id="createClassBtn">
+                + Create New Class
+              </button>
+            </div>
+            <div
+              class="classes-grid enhanced-grid"
+              id="teacherClassesGrid"
+              role="list"
+            >
+              <!-- Classes populated by JavaScript -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabStudents">
+            <div class="section-header">
+              <h2>My Students</h2>
+              <div
+                style="
+                  display: flex;
+                  gap: 1rem;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn-primary" id="enrollStudentBtn">
+                  + Enroll Student
+                </button>
+                <select
+                  id="filterStudentsByClass"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Classes</option>
+                </select>
+                <button class="btn-secondary" id="exportStudentsBtn">
+                  Export Students
+                </button>
+              </div>
+            </div>
+            <div
+              class="students-list enhanced-list"
+              id="teacherStudentsList"
+              role="list"
+            >
+              <!-- Students populated by JavaScript -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabForums">
+            <div class="section-header">
+              <h2>Discussion Forums</h2>
+              <button class="btn-primary" id="createForumBtn">
+                + Create Forum
+              </button>
+            </div>
+            <div class="forums-list" id="teacherForumsList" role="list">
+              <!-- Forums populated by JavaScript -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabAnalytics">
+            <div class="section-header">
+              <h2>Class Analytics</h2>
+              <button class="btn-secondary" id="exportCSVBtn">
+                Export CSV
+              </button>
+            </div>
+            <div class="analytics-container">
+              <div class="chart-container" style="margin-bottom: 2rem">
+                <h3>Weekly Progress</h3>
+                <canvas id="progressChart" width="400" height="200"></canvas>
+              </div>
+              <div class="at-risk-students" id="atRiskStudents">
+                <h3>At-Risk Students (&lt;50% Progress)</h3>
+                <div id="atRiskList"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabPptManager">
+            <div class="section-header">
+              <h2>PPT & Content Manager</h2>
+              <button class="btn-primary" id="uploadPptBtn">
+                + Upload PPT
+              </button>
+            </div>
+            <div class="ppt-manager-container">
+              <div
+                class="ppt-filters"
+                style="
+                  margin-bottom: 1.5rem;
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <select
+                  id="filterPptByClass"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Classes</option>
+                </select>
+                <input
+                  type="text"
+                  id="searchPpts"
+                  placeholder="Search presentations..."
+                  style="
+                    flex: 1;
+                    min-width: 200px;
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                />
+              </div>
+              <div class="ppt-grid" id="pptGrid" role="list">
+                <!-- PPTs will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabActivityGallery">
+            <div class="section-header">
+              <h2>Student Activity Gallery</h2>
+              <button class="btn-primary" id="uploadActivityBtn">
+                + Upload Activity Image
+              </button>
+            </div>
+            <div class="activity-gallery-container">
+              <div
+                class="activity-filters"
+                style="
+                  margin-bottom: 1.5rem;
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <select
+                  id="filterActivityByClass"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Classes</option>
+                </select>
+                <input
+                  type="text"
+                  id="searchActivities"
+                  placeholder="Search activities..."
+                  style="
+                    flex: 1;
+                    min-width: 200px;
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                />
+              </div>
+              <div class="activity-grid" id="activityGrid" role="list">
+                <!-- Activities will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabAttendance">
+            <div class="section-header">
+              <h2>Attendance Management</h2>
+              <button class="btn-primary" id="markAttendanceBtn">
+                + Mark Attendance
+              </button>
+            </div>
+            <div class="attendance-container">
+              <div
+                class="attendance-filters"
+                style="
+                  margin-bottom: 1.5rem;
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <select
+                  id="attendanceClassSelect"
+                  required
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">Select Class</option>
+                </select>
+                <input
+                  type="date"
+                  id="attendanceDate"
+                  value=""
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                />
+                <button class="btn-secondary" id="viewAttendanceHistoryBtn">
+                  View History
+                </button>
+              </div>
+              <div id="attendanceTableContainer">
+                <!-- Attendance table will be populated by JavaScript -->
+              </div>
+              <div id="attendanceHistoryContainer" style="display: none">
+                <!-- Attendance history will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabAssignments">
+            <div class="section-header">
+              <h2>Assignment & Homework Management</h2>
+              <button class="btn-primary" id="createAssignmentBtn">
+                + Create Assignment
+              </button>
+            </div>
+            <div class="assignments-container">
+              <div
+                class="assignment-filters"
+                style="
+                  margin-bottom: 1.5rem;
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <select
+                  id="filterAssignmentsByClass"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Classes</option>
+                </select>
+                <select
+                  id="filterAssignmentsByStatus"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Status</option>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div class="assignments-list" id="assignmentsList" role="list">
+                <!-- Assignments will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabAnnouncements">
+            <div class="section-header">
+              <h2>Class Announcements</h2>
+              <button class="btn-primary" id="createAnnouncementBtn">
+                + Create Announcement
+              </button>
+            </div>
+            <div class="announcements-container">
+              <div
+                class="announcement-filters"
+                style="
+                  margin-bottom: 1.5rem;
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <select
+                  id="filterAnnouncementsByClass"
+                  style="
+                    padding: 0.5rem 1rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                    background: var(--bg-secondary);
+                  "
+                >
+                  <option value="">All Classes</option>
+                </select>
+              </div>
+              <div
+                class="announcements-list"
+                id="announcementsList"
+                role="list"
+              >
+                <!-- Announcements will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+          <div class="tab-content" id="tabGrading">
+            <div class="section-header">
+              <h2>Grade Assignments</h2>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem">
+                Review and grade student assignment submissions
+              </p>
+            </div>
+            <div id="gradingContainer">
+              <!-- Assignment submissions for grading -->
+            </div>
+          </div>
+          <div class="tab-content" id="tabExamGenerator">
+            <div class="section-header">
+              <h2>AI Exam Generator</h2>
+            </div>
+            <div
+              class="exam-generator-form"
+              style="
+                max-width: 600px;
+                padding: 2rem;
+                background: var(--bg-secondary);
+                border-radius: var(--radius-lg);
+              "
+            >
+              <div style="margin-bottom: 1.5rem">
+                <label
+                  for="examCourseSelect"
+                  style="
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                  "
+                  >Select Course</label
+                >
+                <select
+                  id="examCourseSelect"
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                >
+                  <option value="">Choose a course...</option>
+                </select>
+              </div>
+              <div style="margin-bottom: 1.5rem">
+                <label
+                  for="examModuleSelect"
+                  style="
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                  "
+                  >Select Module</label
+                >
+                <select
+                  id="examModuleSelect"
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                >
+                  <option value="">Choose a module...</option>
+                </select>
+              </div>
+              <div style="margin-bottom: 1.5rem">
+                <label
+                  for="examQuestionCount"
+                  style="
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                  "
+                  >Number of Questions</label
+                >
+                <input
+                  type="number"
+                  id="examQuestionCount"
+                  min="1"
+                  max="20"
+                  value="10"
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                />
+              </div>
+              <div style="margin-bottom: 1.5rem">
+                <label
+                  for="examDifficulty"
+                  style="
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                  "
+                  >Difficulty</label
+                >
+                <select
+                  id="examDifficulty"
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border: 2px solid rgba(0, 0, 0, 0.1);
+                    border-radius: var(--radius-md);
+                  "
+                >
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <button
+                class="btn-primary"
+                id="generateExamBtn"
+                style="width: 100%"
+              >
+                <span id="generateExamText">Generate Exam</span>
+                <span id="generateExamSpinner" style="display: none"
+                  >⏳ Generating...</span
+                >
+              </button>
+              <div
+                id="generatedExamContainer"
+                style="margin-top: 2rem; display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+     <!-- Course Catalog View -->
+<div
+  class="view-container hidden"
+  id="viewCourseCatalog"
+  data-view="courseCatalog"
+>
+
+  <!-- VIDEO BACKGROUND -->
+  <div class="catalog-video-bg">
+    <div class="video-half">
+      <video autoplay muted loop playsinline>
+        <source src="bg_catalog.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="video-half">
+      <video autoplay muted loop playsinline>
+        <source src="bg_catalog2.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div class="catalog-header">
+      <h1>Course Catalog</h1>
+      <p>Explore available courses for your class</p>
+    </div>
+
+    <div class="courses-grid" id="catalogCoursesGrid" role="list">
+      <!-- Courses populated by JavaScript -->
+    </div>
+  </div>
+
+</div>
+
+
+      <!-- Course Detail View -->
+      <div
+        class="view-container hidden"
+        id="viewCourseDetail"
+        data-view="courseDetail"
+      >
+        <div class="container">
+          <button
+            class="btn-back"
+            id="backToCourses"
+            aria-label="Back to courses"
+          >
+            ← Back
+          </button>
+          <div class="course-header" id="courseHeader">
+            <!-- Course header populated by JavaScript -->
+          </div>
+          <div class="course-modules" id="courseModules">
+            <!-- Modules populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Detail View -->
+      <div
+        class="view-container hidden"
+        id="viewModuleDetail"
+        data-view="moduleDetail"
+      >
+        <div class="container">
+          <button
+            class="btn-back"
+            id="backToCourse"
+            aria-label="Back to course"
+          >
+            ← Back to Course
+          </button>
+          <div class="module-header" id="moduleHeader">
+            <!-- Module header populated by JavaScript -->
+          </div>
+          <div class="module-content" id="moduleContent">
+            <!-- Module content populated by JavaScript -->
+          </div>
+          <div
+            class="notes-section"
+            id="notesSection"
+            style="
+              margin-top: 2rem;
+              padding: 1.5rem;
+              background: var(--bg-secondary);
+              border-radius: var(--radius-lg);
+            "
+          >
+            <h3>📝 My Notes</h3>
+            <textarea
+              id="moduleNotes"
+              placeholder="Take notes here... Your notes are saved automatically."
+              style="
+                width: 100%;
+                min-height: 200px;
+                padding: 1rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              Notes are saved automatically
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz View -->
+      <div class="view-container hidden" id="viewQuiz" data-view="quiz">
+        <div class="container">
+          <div class="quiz-container" id="quizContainer">
+            <!-- Quiz content populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignment View -->
+      <div
+        class="view-container hidden"
+        id="viewAssignment"
+        data-view="assignment"
+      >
+        <div class="container">
+          <div class="assignment-container" id="assignmentContainer">
+            <!-- Assignment content populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Forum View -->
+      <div class="view-container hidden" id="viewForum" data-view="forum">
+        <div class="container">
+          <div class="forum-container" id="forumContainer">
+            <!-- Forum content populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress View -->
+      <div class="view-container hidden" id="viewProgress" data-view="progress">
+        <div class="container">
+          <div class="progress-container" id="progressContainer">
+            <!-- Progress content populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Inbox View -->
+      <div
+        class="view-container hidden"
+        id="viewStudentInbox"
+        data-view="studentInbox"
+      >
+        <div class="container">
+          <div class="inbox-header">
+            <h1>My Inbox</h1>
+            <p>Published exams and assignments</p>
+          </div>
+          <div class="inbox-content" id="inboxContent">
+            <!-- Inbox items populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+   <!-- Footer -->
+<footer class="site-footer">
+
+  <!-- FOOTER VIDEO BACKGROUND -->
+  <div class="footer-video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="main_bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>MyGurukul</h3>
+        <p>A modern learning platform for students and teachers</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">MyItihas Home</a></li>
+          <li><a href="#" class="nav-link" data-view="dashboard">Dashboard</a></li>
+          <li><a href="#" class="nav-link" data-view="courses">Courses</a></li>
+          <li><a href="#" class="nav-link" data-view="progress">Progress</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 MyGurukul. All rights reserved.</p>
+    </div>
+  </div>
+
+</footer>
+
+
+    <!-- Certificate Modal -->
+    <div
+      class="modal"
+      id="certificateModal"
+      role="dialog"
+      aria-labelledby="certificateTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content certificate-content">
+        <button
+          class="modal-close"
+          id="closeCertificate"
+          aria-label="Close certificate"
+        >
+          ×
+        </button>
+        <div class="certificate" id="certificateContent">
+          <!-- Certificate content populated by JavaScript -->
+        </div>
+        <div class="certificate-actions">
+          <button class="btn-primary" id="downloadCertificate">
+            Download Certificate
+          </button>
+          <button class="btn-secondary" id="printCertificate">Print</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add School Modal -->
+    <div
+      class="modal"
+      id="addSchoolModal"
+      role="dialog"
+      aria-labelledby="addSchoolTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeAddSchool"
+          aria-label="Close"
+          onclick="window.closeAddSchoolModal()"
+        >
+          ×
+        </button>
+        <h2 id="addSchoolTitle">Add New School</h2>
+        <form
+          id="addSchoolForm"
+          onsubmit="window.handleAddSchoolSubmit(event); return false;"
+        >
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newSchoolName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >School Name</label
+            >
+            <input
+              type="text"
+              id="newSchoolName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newSchoolState"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >State</label
+            >
+            <input
+              type="text"
+              id="newSchoolState"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newSchoolDistrict"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >District</label
+            >
+            <input
+              type="text"
+              id="newSchoolDistrict"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newSchoolLocation"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Location</label
+            >
+            <input
+              type="text"
+              id="newSchoolLocation"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Add School
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelAddSchool"
+              style="flex: 1"
+              onclick="window.closeAddSchoolModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div
+      class="modal"
+      id="addTeacherModal"
+      role="dialog"
+      aria-labelledby="addTeacherTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          onclick="window.closeModal('addTeacherModal')"
+        >
+          ×
+        </button>
+        <h2 id="addTeacherTitle">Add New Teacher</h2>
+        <form
+          id="addTeacherForm"
+          onsubmit="window.handleAddTeacher(event); return false;"
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >First Name *</label
+              >
+              <input
+                type="text"
+                id="teacherFirstName"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Last Name *</label
+              >
+              <input
+                type="text"
+                id="teacherLastName"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Email *</label
+            >
+            <input
+              type="email"
+              id="teacherEmail"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Phone</label
+              >
+              <input
+                type="tel"
+                id="teacherPhone"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Subject</label
+              >
+              <input
+                type="text"
+                id="teacherSubject"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Add Teacher
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="window.closeModal('addTeacherModal')"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Class Modal -->
+    <div
+      class="modal"
+      id="addClassModal"
+      role="dialog"
+      aria-labelledby="addClassTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          onclick="window.closeModal('addClassModal')"
+        >
+          ×
+        </button>
+        <h2 id="addClassTitle">Create New Class</h2>
+        <form
+          id="addClassForm"
+          onsubmit="window.handleAddClass(event); return false;"
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Class Number *</label
+              >
+              <select
+                id="classNumber"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              >
+                <option value="">Select Class</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Section *</label
+              >
+              <input
+                type="text"
+                id="classSection"
+                required
+                placeholder="e.g., A, B, C"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Academic Year *</label
+            >
+            <input
+              type="text"
+              id="classAcademicYear"
+              required
+              placeholder="e.g., 2025-2026"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Assign Teacher</label
+            >
+            <select
+              id="classTeacher"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">No teacher assigned</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Create Class
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="window.closeModal('addClassModal')"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div
+      class="modal"
+      id="addStudentModal"
+      role="dialog"
+      aria-labelledby="addStudentTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 700px">
+        <button
+          class="modal-close"
+          onclick="window.closeModal('addStudentModal')"
+        >
+          ×
+        </button>
+        <h2 id="addStudentTitle">Add New Student</h2>
+        <form
+          id="addStudentForm"
+          onsubmit="window.handleAddStudent(event); return false;"
+        >
+          <h3
+            style="
+              margin-top: 0;
+              margin-bottom: 1rem;
+              color: var(--accent-primary);
+            "
+          >
+            Student Information
+          </h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >First Name *</label
+              >
+              <input
+                type="text"
+                id="studentFirstName"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Middle Name</label
+              >
+              <input
+                type="text"
+                id="studentMiddleName"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Last Name *</label
+              >
+              <input
+                type="text"
+                id="studentLastName"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Class *</label
+              >
+              <select
+                id="studentClass"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              >
+                <option value="">Select Class</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Roll Number *</label
+              >
+              <input
+                type="text"
+                id="studentRollNumber"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Date of Birth</label
+              >
+              <input
+                type="date"
+                id="studentDOB"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Gender</label
+              >
+              <select
+                id="studentGender"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <h3
+            style="
+              margin-top: 1.5rem;
+              margin-bottom: 1rem;
+              color: var(--accent-primary);
+            "
+          >
+            Parent Information
+          </h3>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Parent/Guardian Name</label
+            >
+            <input
+              type="text"
+              id="studentParentName"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+              margin-bottom: 1rem;
+            "
+          >
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Parent Phone</label
+              >
+              <input
+                type="tel"
+                id="studentParentPhone"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Parent Email</label
+              >
+              <input
+                type="email"
+                id="studentParentEmail"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Address</label
+            >
+            <textarea
+              id="studentAddress"
+              rows="2"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+              "
+            ></textarea>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Add Student
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="window.closeModal('addStudentModal')"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Enrollment Link Modal (Legacy - kept for backward compatibility) -->
+    <div
+      class="modal"
+      id="enrollmentLinkModal"
+      role="dialog"
+      aria-labelledby="enrollmentLinkTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button class="modal-close" id="closeEnrollmentLink" aria-label="Close">
+          ×
+        </button>
+        <h2 id="enrollmentLinkTitle">Student Enrollment Link</h2>
+        <p style="margin-bottom: 1rem; color: var(--text-secondary)">
+          Share this link with students to enroll in your class:
+        </p>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem">
+          <input
+            type="text"
+            id="enrollmentLinkInput"
+            readonly
+            style="
+              flex: 1;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+              background: var(--bg-secondary);
+            "
+          />
+          <button class="btn-secondary" id="copyEnrollmentLink">Copy</button>
+        </div>
+        <button
+          class="btn-primary"
+          id="closeEnrollmentLinkBtn"
+          style="width: 100%"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Enrollment Token Modal (Tokenized Enrollment Links) -->
+    <div
+      class="modal"
+      id="enrollmentTokenModal"
+      role="dialog"
+      aria-labelledby="enrollmentTokenTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeEnrollmentTokenModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="enrollmentTokenTitle">Generate Enrollment Link</h2>
+        <form id="enrollmentTokenForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="tokenExpiresAt"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Expiry Date (Optional)</label
+            >
+            <input
+              type="datetime-local"
+              id="tokenExpiresAt"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="tokenMaxUses"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Max Uses (Optional)</label
+            >
+            <input
+              type="number"
+              id="tokenMaxUses"
+              min="1"
+              placeholder="Unlimited if empty"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn-primary"
+            style="width: 100%; margin-bottom: 1rem"
+          >
+            Generate Link
+          </button>
+        </form>
+        <div
+          id="generatedTokenContainer"
+          style="display: none; margin-top: 1.5rem"
+        >
+          <p style="margin-bottom: 0.5rem; font-weight: 600">
+            Enrollment Link:
+          </p>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem">
+            <input
+              type="text"
+              id="generatedTokenLink"
+              readonly
+              style="
+                flex: 1;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                background: var(--bg-secondary);
+                font-family: monospace;
+                font-size: 0.875rem;
+              "
+            />
+            <button class="btn-secondary" id="copyTokenLink">Copy</button>
+          </div>
+          <div id="tokenManagement" style="margin-top: 1rem">
+            <h4>Active Tokens for This Class</h4>
+            <div id="tokenList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Class Modal -->
+    <div
+      class="modal"
+      id="createClassModal"
+      role="dialog"
+      aria-labelledby="createClassTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeCreateClassModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="createClassTitle">Create New Class</h2>
+        <form id="createClassForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newClassName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class Name</label
+            >
+            <input
+              type="text"
+              id="newClassName"
+              required
+              placeholder="e.g., History Class 6A"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Create Class
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelCreateClass"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div
+      class="modal"
+      id="createCourseModal"
+      role="dialog"
+      aria-labelledby="createCourseTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeCreateCourseModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="createCourseTitle">Create New Course</h2>
+        <form id="createCourseForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newCourseTitle"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Course Title</label
+            >
+            <input
+              type="text"
+              id="newCourseTitle"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newCourseDescription"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Description</label
+            >
+            <textarea
+              id="newCourseDescription"
+              rows="4"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="newCourseDuration"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Duration</label
+            >
+            <input
+              type="text"
+              id="newCourseDuration"
+              placeholder="e.g., 8 weeks"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Create Course
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelCreateCourse"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Enroll Student Modal -->
+    <div
+      class="modal"
+      id="enrollStudentModal"
+      role="dialog"
+      aria-labelledby="enrollStudentTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeEnrollStudentModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="enrollStudentTitle">Enroll Student</h2>
+        <form id="enrollStudentForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="studentFirstName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >First Name *</label
+            >
+            <input
+              type="text"
+              id="studentFirstName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="studentMiddleName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Middle Name</label
+            >
+            <input
+              type="text"
+              id="studentMiddleName"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="studentLastName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Last Name *</label
+            >
+            <input
+              type="text"
+              id="studentLastName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="studentRollNumber"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Roll Number (2 digits) *</label
+            >
+            <input
+              type="number"
+              id="studentRollNumber"
+              min="1"
+              max="99"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              This will be used as the student's password
+            </p>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="enrollStudentClass"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="enrollStudentClass"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Enroll Student
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelEnrollStudent"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+        <div
+          id="enrolledStudentInfo"
+          style="
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+          "
+        >
+          <h4>Student Enrolled Successfully!</h4>
+          <p><strong>Login ID:</strong> <span id="generatedLoginId"></span></p>
+          <p>
+            <strong>Password:</strong>
+            <span id="generatedPassword"></span> (Roll Number)
+          </p>
+          <p
+            style="
+              font-size: 0.875rem;
+              color: var(--text-secondary);
+              margin-top: 0.5rem;
+            "
+          >
+            Please share these credentials with the student.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Forum Modal -->
+    <div
+      class="modal"
+      id="createForumModal"
+      role="dialog"
+      aria-labelledby="createForumTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeCreateForumModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="createForumTitle">Create Discussion Forum</h2>
+        <form id="createForumForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="forumClassSelect"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Select Class *</label
+            >
+            <select
+              id="forumClassSelect"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Choose a class...</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="forumTitleInput"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Forum Title *</label
+            >
+            <input
+              type="text"
+              id="forumTitleInput"
+              required
+              placeholder="e.g., Weekly Discussion - Chapter 5"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="forumDescriptionInput"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Description</label
+            >
+            <textarea
+              id="forumDescriptionInput"
+              rows="4"
+              placeholder="Describe the purpose of this forum..."
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Create Forum
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelCreateForum"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Forum Post Modal -->
+    <div
+      class="modal"
+      id="forumPostModal"
+      role="dialog"
+      aria-labelledby="forumPostTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button class="modal-close" id="closeForumPostModal" aria-label="Close">
+          ×
+        </button>
+        <h2 id="forumPostTitle">New Forum Post</h2>
+        <form id="forumPostForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="forumPostContent"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Post Content</label
+            >
+            <textarea
+              id="forumPostContent"
+              rows="6"
+              required
+              placeholder="Share your thoughts... (Supports **bold**, *italic*, and [links](url))"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              Tip: Use **bold**, *italic*, and [link text](url) for formatting
+            </p>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Post
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelForumPost"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer"></div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay"></div>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup hidden" id="achievementPopup">
+      <div class="achievement-icon" id="achievementIcon">🏆</div>
+      <div class="achievement-title" id="achievementTitle">
+        Achievement Unlocked!
+      </div>
+      <div class="achievement-description" id="achievementDescription">
+        You've earned a new badge!
+      </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Wave Background Effects -->
+    <div class="wave-container" id="waveContainer">
+      <svg class="wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path
+          class="wave-path wave-1"
+          d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+        ></path>
+        <path
+          class="wave-path wave-2"
+          d="M0,192L48,197.3C96,203,192,213,288,197.3C384,181,480,139,576,138.7C672,139,768,181,864,197.3C960,213,1056,203,1152,181.3C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+        ></path>
+        <path
+          class="wave-path wave-3"
+          d="M0,256L48,245.3C96,235,192,213,288,213.3C384,213,480,235,576,234.7C672,235,768,213,864,197.3C960,181,1056,171,1152,181.3C1248,192,1344,224,1392,240L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+        ></path>
+      </svg>
+    </div>
+
+    <!-- Notification Center -->
+    <div class="notification-center" id="notificationCenter">
+      <div class="notification-header">
+        <h3>🔔 Notifications</h3>
+        <button class="btn-secondary" id="clearNotificationsBtn">
+          Clear All
+        </button>
+      </div>
+      <div class="notification-list" id="notificationList">
+        <!-- Notifications will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Notification Bell -->
+    <button
+      class="notification-bell"
+      id="notificationBell"
+      aria-label="Notifications"
+    >
+      <span class="bell-icon">🔔</span>
+      <span class="notification-count" id="notificationCount">0</span>
+    </button>
+
+    <!-- PDF Viewer Modal -->
+    <div
+      class="modal pdf-viewer-modal"
+      id="pdfViewerModal"
+      role="dialog"
+      aria-labelledby="pdfViewerTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content pdf-viewer-content">
+        <div class="pdf-viewer-header">
+          <div class="pdf-viewer-brand">
+            <img
+              src="../img/logo.png"
+              alt="MyGurukul Logo"
+              class="pdf-logo"
+              onerror="this.style.display='none'"
+            />
+            <div class="pdf-brand-info">
+              <h2 class="pdf-brand-name">MyGurukul</h2>
+              <p class="pdf-brand-tagline">Learning Platform</p>
+            </div>
+          </div>
+          <button
+            class="modal-close pdf-viewer-close"
+            id="closePdfViewer"
+            aria-label="Close PDF viewer"
+          >
+            ×
+          </button>
+        </div>
+        <div class="pdf-viewer-body" id="pdfViewerBody">
+          <!-- PDF content will be rendered here -->
+        </div>
+        <div class="pdf-viewer-footer">
+          <div class="pdf-footer-info">
+            <span id="pdfPageInfo">Page 1</span>
+            <span class="pdf-separator">|</span>
+            <span id="pdfDocumentTitle">Document</span>
+          </div>
+          <div class="pdf-footer-watermark">
+            <span>© 2026 MyGurukul. All rights reserved.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div
+      class="modal"
+      id="adminLoginModal"
+      role="dialog"
+      aria-labelledby="adminLoginTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeAdminLogin"
+          aria-label="Close admin login"
+        >
+          ×
+        </button>
+        <h2 id="adminLoginTitle">Admin Login</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+          "
+        >
+          Enter your admin passcode to access the school dashboard
+        </p>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="adminPasscodeInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Admin Passcode</label
+          >
+          <input
+            type="password"
+            id="adminPasscodeInput"
+            placeholder="Enter admin passcode"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="adminEmailInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Email</label
+          >
+          <input
+            type="email"
+            id="adminEmailInput"
+            placeholder="Enter your email"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <button class="btn-primary" id="adminLoginBtn" style="width: 100%">
+          Login as Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- Teacher Login Modal -->
+    <div
+      class="modal"
+      id="teacherLoginModal"
+      role="dialog"
+      aria-labelledby="teacherLoginTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeTeacherLogin"
+          aria-label="Close teacher login"
+        >
+          ×
+        </button>
+        <h2 id="teacherLoginTitle">Teacher Login</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+          "
+        >
+          Login with your approved teacher credentials
+        </p>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="teacherEmailInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Email</label
+          >
+          <input
+            type="email"
+            id="teacherEmailInput"
+            placeholder="Enter your email"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="teacherPasswordInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Password</label
+          >
+          <input
+            type="password"
+            id="teacherPasswordInput"
+            placeholder="Enter your password"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <button class="btn-primary" id="teacherLoginBtn" style="width: 100%">
+          Login as Teacher
+        </button>
+      </div>
+    </div>
+
+    <!-- Student Login Modal -->
+    <div
+      class="modal"
+      id="studentLoginModal"
+      role="dialog"
+      aria-labelledby="studentLoginTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeStudentLogin"
+          aria-label="Close student login"
+        >
+          ×
+        </button>
+        <h2 id="studentLoginTitle">Student Login</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+          "
+        >
+          Login with your unique student ID and roll number
+        </p>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="studentLoginIdInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Student Login ID</label
+          >
+          <input
+            type="text"
+            id="studentLoginIdInput"
+            placeholder="Enter your unique login ID"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="studentPasswordInput"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Password (Roll Number)</label
+          >
+          <input
+            type="password"
+            id="studentPasswordInput"
+            placeholder="Enter your 2-digit roll number"
+            maxlength="2"
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+            "
+          />
+        </div>
+        <div style="margin-bottom: 1rem">
+          <label
+            for="studentClassSelect"
+            style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+            >Select Your Class *</label
+          >
+          <select
+            id="studentClassSelect"
+            required
+            style="
+              width: 100%;
+              padding: 0.75rem;
+              border: 2px solid rgba(0, 0, 0, 0.1);
+              border-radius: var(--radius-md);
+              background: white;
+            "
+          >
+            <option value="">-- Select Class --</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="studentSigninBtn" style="width: 100%">
+          Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Class Management Modal -->
+    <div
+      class="modal"
+      id="classManagementModal"
+      role="dialog"
+      aria-labelledby="classManagementTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 800px">
+        <button
+          class="modal-close"
+          id="closeClassManagement"
+          aria-label="Close class management"
+        >
+          ×
+        </button>
+        <h2 id="classManagementTitle">Class Management</h2>
+        <div id="classManagementContent">
+          <!-- Content populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Class Modal -->
+    <div
+      class="modal"
+      id="editClassModal"
+      role="dialog"
+      aria-labelledby="editClassTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeEditClass"
+          aria-label="Close edit class"
+        >
+          ×
+        </button>
+        <h2 id="editClassTitle">Edit Class</h2>
+        <form id="editClassForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editClassName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class Name *</label
+            >
+            <input
+              type="text"
+              id="editClassName"
+              required
+              placeholder="e.g., History Class 6A"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Save Changes
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelEditClass"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Enrollment Link Management Modal -->
+    <div
+      class="modal"
+      id="enrollmentLinkManagementModal"
+      role="dialog"
+      aria-labelledby="enrollmentLinkManagementTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 600px">
+        <button
+          class="modal-close"
+          id="closeEnrollmentLinkManagement"
+          aria-label="Close enrollment link management"
+        >
+          ×
+        </button>
+        <h2 id="enrollmentLinkManagementTitle">Enrollment Link & Code</h2>
+        <div id="enrollmentLinkManagementContent">
+          <div
+            style="
+              margin-bottom: 1.5rem;
+              padding: 1.5rem;
+              background: var(--bg-secondary);
+              border-radius: var(--radius-lg);
+            "
+          >
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem">Class Code</h3>
+            <div
+              style="
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                margin-bottom: 1rem;
+              "
+            >
+              <input
+                type="text"
+                id="classCodeDisplay"
+                readonly
+                style="
+                  flex: 1;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                  background: var(--bg-primary);
+                  font-family: monospace;
+                  font-size: 1.1rem;
+                  font-weight: 600;
+                  text-align: center;
+                "
+              />
+              <button class="btn-secondary" id="copyClassCode">Copy</button>
+            </div>
+            <p
+              style="
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+                margin-bottom: 1rem;
+              "
+            >
+              Students can use this code to join your class
+            </p>
+          </div>
+          <div
+            style="
+              margin-bottom: 1.5rem;
+              padding: 1.5rem;
+              background: var(--bg-secondary);
+              border-radius: var(--radius-lg);
+            "
+          >
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem">
+              Enrollment Link
+            </h3>
+            <div
+              style="
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                margin-bottom: 1rem;
+              "
+            >
+              <input
+                type="text"
+                id="enrollmentLinkDisplay"
+                readonly
+                style="
+                  flex: 1;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                  background: var(--bg-primary);
+                  font-family: monospace;
+                  font-size: 0.875rem;
+                "
+              />
+              <button class="btn-secondary" id="copyEnrollmentLinkBtn">
+                Copy
+              </button>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--text-secondary)">
+              Share this link with students for easy enrollment
+            </p>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button
+              class="btn-primary"
+              id="generateNewEnrollmentLink"
+              style="flex: 1"
+            >
+              Generate New Link
+            </button>
+            <button
+              class="btn-secondary"
+              id="closeEnrollmentLinkManagementBtn"
+              style="flex: 1"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div
+      class="modal"
+      id="editStudentModal"
+      role="dialog"
+      aria-labelledby="editStudentTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="closeEditStudent"
+          aria-label="Close edit student"
+        >
+          ×
+        </button>
+        <h2 id="editStudentTitle">Edit Student Information</h2>
+        <form id="editStudentForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editStudentFirstName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >First Name *</label
+            >
+            <input
+              type="text"
+              id="editStudentFirstName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editStudentMiddleName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Middle Name</label
+            >
+            <input
+              type="text"
+              id="editStudentMiddleName"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editStudentLastName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Last Name *</label
+            >
+            <input
+              type="text"
+              id="editStudentLastName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editStudentRollNumber"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Roll Number (2 digits) *</label
+            >
+            <input
+              type="number"
+              id="editStudentRollNumber"
+              min="1"
+              max="99"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="editStudentClass"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="editStudentClass"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Save Changes
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelEditStudent"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Class Details Modal -->
+    <div
+      class="modal"
+      id="classDetailsModal"
+      role="dialog"
+      aria-labelledby="classDetailsTitle"
+      aria-modal="true"
+    >
+      <div
+        class="modal-content"
+        style="max-width: 900px; max-height: 90vh; overflow-y: auto"
+      >
+        <button
+          class="modal-close"
+          id="closeClassDetails"
+          aria-label="Close class details"
+        >
+          ×
+        </button>
+        <h2 id="classDetailsTitle">Class Details</h2>
+        <div id="classDetailsContent">
+          <!-- Content populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div
+      class="modal"
+      id="addTeacherModal"
+      role="dialog"
+      aria-labelledby="addTeacherTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content">
+        <button class="modal-close" id="closeAddTeacher" aria-label="Close">
+          ×
+        </button>
+        <h2 id="addTeacherTitle">Add New Teacher</h2>
+        <form id="addTeacherForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherFirstName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >First Name *</label
+            >
+            <input
+              type="text"
+              id="teacherFirstName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherMiddleName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Middle Name</label
+            >
+            <input
+              type="text"
+              id="teacherMiddleName"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherLastName"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Last Name *</label
+            >
+            <input
+              type="text"
+              id="teacherLastName"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherEmail"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Email *</label
+            >
+            <input
+              type="email"
+              id="teacherEmail"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherPassword"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Password *</label
+            >
+            <input
+              type="password"
+              id="teacherPassword"
+              required
+              minlength="6"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              Minimum 6 characters
+            </p>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="teacherPhone"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Phone Number</label
+            >
+            <input
+              type="tel"
+              id="teacherPhone"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+              "
+            >
+              <input
+                type="checkbox"
+                id="teacherAutoApprove"
+                checked
+                style="width: auto"
+              />
+              <span>Auto-approve teacher (skip approval step)</span>
+            </label>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Add Teacher
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelAddTeacher"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Upload PPT Modal -->
+    <div
+      class="modal"
+      id="uploadPptModal"
+      role="dialog"
+      aria-labelledby="uploadPptTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 700px">
+        <button class="modal-close" id="closeUploadPpt" aria-label="Close">
+          ×
+        </button>
+        <h2 id="uploadPptTitle">Upload Presentation</h2>
+        <form id="uploadPptForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="pptTitle"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Title *</label
+            >
+            <input
+              type="text"
+              id="pptTitle"
+              required
+              placeholder="e.g., Chapter 5 - Ancient India"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="pptClassSelect"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="pptClassSelect"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="pptDescription"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Description</label
+            >
+            <textarea
+              id="pptDescription"
+              rows="3"
+              placeholder="Brief description of the presentation..."
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="pptFile"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >PPT File *</label
+            >
+            <input
+              type="file"
+              id="pptFile"
+              accept=".ppt,.pptx,.pdf"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              Supported formats: PPT, PPTX, PDF (Max 50MB)
+            </p>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Upload
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelUploadPpt"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PPT Viewer/Editor Modal -->
+    <div
+      class="modal ppt-viewer-modal"
+      id="pptViewerModal"
+      role="dialog"
+      aria-labelledby="pptViewerTitle"
+      aria-modal="true"
+    >
+      <div
+        class="modal-content"
+        style="max-width: 95vw; max-height: 95vh; padding: 0"
+      >
+        <div
+          class="ppt-viewer-header"
+          style="
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2 id="pptViewerTitle" style="margin: 0">Presentation</h2>
+          <div style="display: flex; gap: 0.5rem">
+            <button class="btn-secondary" id="pptEditBtn">✏️ Edit</button>
+            <button class="btn-secondary" id="pptPresentBtn">▶️ Present</button>
+            <button class="btn-secondary" id="pptDownloadBtn">
+              ⬇️ Download
+            </button>
+            <button class="modal-close" id="closePptViewer" aria-label="Close">
+              ×
+            </button>
+          </div>
+        </div>
+        <div
+          class="ppt-viewer-body"
+          id="pptViewerBody"
+          style="
+            padding: 2rem;
+            overflow: auto;
+            max-height: calc(95vh - 80px);
+            min-height: 500px;
+          "
+        >
+          <!-- PPT content will be rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Activity Image Modal -->
+    <div
+      class="modal"
+      id="uploadActivityModal"
+      role="dialog"
+      aria-labelledby="uploadActivityTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 700px">
+        <button class="modal-close" id="closeUploadActivity" aria-label="Close">
+          ×
+        </button>
+        <h2 id="uploadActivityTitle">Upload Student Activity Image</h2>
+        <form id="uploadActivityForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="activityTitle"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Activity Title *</label
+            >
+            <input
+              type="text"
+              id="activityTitle"
+              required
+              placeholder="e.g., Science Experiment - Class 6A"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="activityClassSelect"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="activityClassSelect"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="activityDescription"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Description</label
+            >
+            <textarea
+              id="activityDescription"
+              rows="3"
+              placeholder="Describe the activity..."
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="activityImage"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Image *</label
+            >
+            <input
+              type="file"
+              id="activityImage"
+              accept="image/*"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+            <p
+              style="
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+              "
+            >
+              Supported formats: JPG, PNG, GIF (Max 10MB)
+            </p>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Upload
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelUploadActivity"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div
+      class="modal"
+      id="markAttendanceModal"
+      role="dialog"
+      aria-labelledby="markAttendanceTitle"
+      aria-modal="true"
+    >
+      <div
+        class="modal-content"
+        style="max-width: 900px; max-height: 90vh; overflow-y: auto"
+      >
+        <button class="modal-close" id="closeMarkAttendance" aria-label="Close">
+          ×
+        </button>
+        <h2 id="markAttendanceTitle">Mark Attendance</h2>
+        <form id="markAttendanceForm">
+          <div
+            style="
+              margin-bottom: 1.5rem;
+              display: flex;
+              gap: 1rem;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="flex: 1; min-width: 200px">
+              <label
+                for="attendanceModalClassSelect"
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Class *</label
+              >
+              <select
+                id="attendanceModalClassSelect"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              >
+                <option value="">Select a class...</option>
+              </select>
+            </div>
+            <div style="flex: 1; min-width: 200px">
+              <label
+                for="attendanceModalDate"
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Date *</label
+              >
+              <input
+                type="date"
+                id="attendanceModalDate"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div id="attendanceStudentsList" style="margin-bottom: 1.5rem">
+            <!-- Students list will be populated here -->
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 1rem;
+              justify-content: space-between;
+              padding-top: 1rem;
+              border-top: 2px solid rgba(0, 0, 0, 0.1);
+            "
+          >
+            <div>
+              <strong>Total:</strong> <span id="attendanceTotal">0</span> |
+              <strong style="color: var(--success)">Present:</strong>
+              <span id="attendancePresent">0</span> |
+              <strong style="color: var(--error)">Absent:</strong>
+              <span id="attendanceAbsent">0</span>
+            </div>
+            <div style="display: flex; gap: 1rem">
+              <button
+                type="button"
+                class="btn-secondary"
+                id="markAllPresentBtn"
+              >
+                Mark All Present
+              </button>
+              <button type="button" class="btn-secondary" id="markAllAbsentBtn">
+                Mark All Absent
+              </button>
+              <button type="submit" class="btn-primary">Save Attendance</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create Assignment Modal -->
+    <div
+      class="modal"
+      id="createAssignmentModal"
+      role="dialog"
+      aria-labelledby="createAssignmentTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 800px">
+        <button
+          class="modal-close"
+          id="closeCreateAssignment"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="createAssignmentTitle">Create Assignment</h2>
+        <form id="createAssignmentForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="assignmentTitle"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Title *</label
+            >
+            <input
+              type="text"
+              id="assignmentTitle"
+              required
+              placeholder="e.g., History Essay - Ancient Civilizations"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="assignmentClassSelect"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="assignmentClassSelect"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="assignmentDescription"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Description *</label
+            >
+            <textarea
+              id="assignmentDescription"
+              rows="5"
+              required
+              placeholder="Describe the assignment requirements..."
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div
+            style="
+              margin-bottom: 1rem;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 1rem;
+            "
+          >
+            <div>
+              <label
+                for="assignmentDueDate"
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Due Date *</label
+              >
+              <input
+                type="datetime-local"
+                id="assignmentDueDate"
+                required
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+            <div>
+              <label
+                for="assignmentMaxPoints"
+                style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+                >Max Points</label
+              >
+              <input
+                type="number"
+                id="assignmentMaxPoints"
+                min="1"
+                value="100"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 2px solid rgba(0, 0, 0, 0.1);
+                  border-radius: var(--radius-md);
+                "
+              />
+            </div>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="assignmentFile"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Attachment (Optional)</label
+            >
+            <input
+              type="file"
+              id="assignmentFile"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+              "
+            >
+              <input
+                type="checkbox"
+                id="assignmentPublishNow"
+                checked
+                style="width: auto"
+              />
+              <span>Publish immediately</span>
+            </label>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Create Assignment
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelCreateAssignment"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Create Announcement Modal -->
+    <div
+      class="modal"
+      id="createAnnouncementModal"
+      role="dialog"
+      aria-labelledby="createAnnouncementTitle"
+      aria-modal="true"
+    >
+      <div class="modal-content" style="max-width: 700px">
+        <button
+          class="modal-close"
+          id="closeCreateAnnouncement"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 id="createAnnouncementTitle">Create Announcement</h2>
+        <form id="createAnnouncementForm">
+          <div style="margin-bottom: 1rem">
+            <label
+              for="announcementTitle"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Title *</label
+            >
+            <input
+              type="text"
+              id="announcementTitle"
+              required
+              placeholder="e.g., Field Trip Next Week"
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            />
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="announcementClassSelect"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Class *</label
+            >
+            <select
+              id="announcementClassSelect"
+              required
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+              "
+            >
+              <option value="">Select a class...</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              for="announcementContent"
+              style="display: block; margin-bottom: 0.5rem; font-weight: 600"
+              >Content *</label
+            >
+            <textarea
+              id="announcementContent"
+              rows="6"
+              required
+              placeholder="Write your announcement..."
+              style="
+                width: 100%;
+                padding: 0.75rem;
+                border: 2px solid rgba(0, 0, 0, 0.1);
+                border-radius: var(--radius-md);
+                font-family: inherit;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div style="margin-bottom: 1rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+              "
+            >
+              <input
+                type="checkbox"
+                id="announcementImportant"
+                style="width: auto"
+              />
+              <span>Mark as important</span>
+            </label>
+          </div>
+          <div style="display: flex; gap: 1rem">
+            <button type="submit" class="btn-primary" style="flex: 1">
+              Post Announcement
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelCreateAnnouncement"
+              style="flex: 1"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Verify Supabase loaded immediately
+      console.log(
+        "📦 Supabase library check:",
+        typeof window.supabase !== "undefined" ? "✅ Loaded" : "❌ Not loaded"
+      );
+
+      // Initialize Supabase client immediately
+      (function initSupabaseNow() {
+        const SUPABASE_URL = "https://scmqdsnkflubtsuzlbfr.supabase.co";
+        const SUPABASE_ANON_KEY =
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjbXFkc25rZmx1YnRzdXpsYmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU4MTM3MDgsImV4cCI6MjA4MTM4OTcwOH0.G8W6wZas1mmXFAMgcfBm8jvxWz6fHV89ZvkkQfvmSyk";
+
+        if (
+          typeof window.supabase !== "undefined" &&
+          window.supabase.createClient
+        ) {
+          try {
+            console.log("⚙️ Creating Supabase client immediately...");
+            window.supabaseClient = window.supabase.createClient(
+              SUPABASE_URL,
+              SUPABASE_ANON_KEY
+            );
+            console.log(
+              "✅ Supabase client initialized and available globally"
+            );
+            console.log("📍 Connected to:", SUPABASE_URL);
+          } catch (error) {
+            console.error("❌ Error creating Supabase client:", error);
+          }
+        } else {
+          console.error(
+            "❌ Supabase library not available for client creation"
+          );
+        }
+      })();
+
+      // Debug helper for Supabase connection
+      window.testSupabaseConnection = async function () {
+        try {
+          console.log("🔍 Testing Supabase connection...");
+          console.log(
+            "Supabase library loaded:",
+            typeof window.supabase !== "undefined"
+          );
+          console.log(
+            "Supabase client exists:",
+            typeof window.supabaseClient !== "undefined"
+          );
+
+          if (!window.supabaseClient) {
+            console.log("⚠️ Supabase client not initialized yet. Waiting...");
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+          }
+
+          if (window.supabaseClient) {
+            console.log("✅ Supabase client is ready!");
+            console.log("Testing database connection...");
+
+            const { data, error } = await window.supabaseClient
+              .from("schools")
+              .select("count");
+
+            if (error) {
+              console.error("❌ Database error:", error.message);
+              if (
+                error.message.includes("relation") &&
+                error.message.includes("does not exist")
+              ) {
+                console.log(
+                  '📝 The "schools" table does not exist. Please create it using the SQL in SUPABASE_SETUP.md'
+                );
+              }
+            } else {
+              console.log("✅ Database connection successful!");
+              console.log("Schools count:", data);
+            }
+          } else {
+            console.error("❌ Supabase client still not available");
+            console.error("🔍 Debug:");
+            console.error("  window.supabase:", typeof window.supabase);
+            console.error(
+              "  window.supabaseClient:",
+              typeof window.supabaseClient
+            );
+          }
+        } catch (err) {
+          console.error("❌ Test failed:", err);
+        }
+      };
+
+      // Run test after page loads
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          console.log(
+            "🚀 You can test the Supabase connection by running: testSupabaseConnection()"
+          );
+        }, 1500);
+      });
+
+      // Global function to open Add School modal (fallback if app not initialized)
+      window.openAddSchoolModal = function () {
+        console.log("Opening Add School modal...");
+
+        // Close all other modals first
+        document.querySelectorAll(".modal.active").forEach((m) => {
+          m.classList.remove("active");
+        });
+
+        const modal = document.getElementById("addSchoolModal");
+        if (modal) {
+          modal.classList.add("active");
+          const form = document.getElementById("addSchoolForm");
+          if (form) form.reset();
+          console.log("Modal opened!");
+        } else {
+          console.error("Modal not found!");
+        }
+      };
+      
+
+      window.closeAddSchoolModal = function () {
+        const modal = document.getElementById("addSchoolModal");
+        if (modal) {
+          modal.classList.remove("active");
+        }
+      };
+
+      // Generic modal functions
+      window.openModal = function (modalId) {
+        // Close all other modals first
+        document.querySelectorAll(".modal.active").forEach((m) => {
+          m.classList.remove("active");
+        });
+
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.add("active");
+          console.log(`✅ Opened modal: ${modalId}`);
+        } else {
+          console.error(`❌ Modal not found: ${modalId}`);
+        }
+      };
+
+      window.closeModal = function (modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.classList.remove("active");
+          // Clear form if it exists
+          const form = modal.querySelector("form");
+          if (form) form.reset();
+          console.log(`✅ Closed modal: ${modalId}`);
+        }
+      };
+
+      // Close modal when clicking outside
+      document.addEventListener("click", function (event) {
+        if (
+          event.target.classList.contains("modal") &&
+          event.target.classList.contains("active")
+        ) {
+          event.target.classList.remove("active");
+        }
+      });
+
+      // Global function to handle Add Teacher form submission
+      window.handleAddTeacher = async function (event) {
+        if (event) event.preventDefault();
+
+        console.log("📝 Adding teacher...");
+
+        if (!window.supabaseClient) {
+          alert(
+            "⚠️ Database connection not available. Please refresh the page."
+          );
+          return;
+        }
+
+        try {
+          // Get current school ID
+          const currentSchoolId = localStorage.getItem("currentSchoolId");
+          if (!currentSchoolId) {
+            alert("⚠️ Please select a school first.");
+            return;
+          }
+
+          const teacherData = {
+            school_id: currentSchoolId,
+            first_name: document.getElementById("teacherFirstName").value,
+            last_name: document.getElementById("teacherLastName").value,
+            email: document.getElementById("teacherEmail").value,
+            phone: document.getElementById("teacherPhone").value || null,
+            subject: document.getElementById("teacherSubject").value || null,
+          };
+
+          console.log("Teacher data:", teacherData);
+
+          const { data, error } = await window.supabaseClient
+            .from("teachers")
+            .insert([teacherData])
+            .select();
+
+          if (error) {
+            console.error("❌ Supabase error:", error);
+            alert(`Error adding teacher: ${error.message}`);
+            return;
+          }
+
+          console.log("✅ Teacher added successfully:", data);
+          alert(
+            `✅ Teacher ${teacherData.first_name} ${teacherData.last_name} added successfully!`
+          );
+
+          window.closeModal("addTeacherModal");
+
+          // Show "Add Class" button after teacher is added
+          const addClassBtn = document.getElementById("addClassBtnRole");
+          if (addClassBtn) {
+            addClassBtn.style.display = "inline-block";
+          }
+
+          // Refresh page to show new teacher
+          setTimeout(() => window.location.reload(), 1000);
+        } catch (err) {
+          console.error("❌ Error:", err);
+          alert(`Error: ${err.message}`);
+        }
+      };
+
+      // Global function to handle Add Class form submission
+      window.handleAddClass = async function (event) {
+        if (event) event.preventDefault();
+
+        console.log("📝 Adding class...");
+
+        if (!window.supabaseClient) {
+          alert(
+            "⚠️ Database connection not available. Please refresh the page."
+          );
+          return;
+        }
+
+        try {
+          // Get current school ID
+          const currentSchoolId = localStorage.getItem("currentSchoolId");
+          if (!currentSchoolId) {
+            alert("⚠️ Please select a school first.");
+            return;
+          }
+
+          const classNumber = document.getElementById("classNumber").value;
+          const section = document
+            .getElementById("classSection")
+            .value.toUpperCase();
+          const academicYear =
+            document.getElementById("classAcademicYear").value;
+          const teacherId =
+            document.getElementById("classTeacher").value || null;
+
+          // Generate class ID: CLASS-SCHOOLCODE-NUM-SECTION
+          const schoolCode = currentSchoolId.split("-").slice(0, 3).join("-"); // Get SCH-STATE-DIST
+          const classId = `CLASS-${schoolCode.substring(
+            4
+          )}-${classNumber}-${section}`;
+
+          const classData = {
+            class_id: classId,
+            school_id: currentSchoolId,
+            class_number: parseInt(classNumber),
+            section: section,
+            academic_year: academicYear,
+            teacher_id: teacherId,
+          };
+
+          console.log("Class data:", classData);
+
+          const { data, error } = await window.supabaseClient
+            .from("classes")
+            .insert([classData])
+            .select();
+
+          if (error) {
+            console.error("❌ Supabase error:", error);
+            alert(`Error creating class: ${error.message}`);
+            return;
+          }
+
+          console.log("✅ Class created successfully:", data);
+          alert(
+            `✅ Class ${classNumber}-${section} created successfully!\nClass ID: ${classId}`
+          );
+
+          window.closeModal("addClassModal");
+
+          // Show "Add Student" button after class is created
+          const addStudentBtn = document.getElementById("addStudentBtnRole");
+          if (addStudentBtn) {
+            addStudentBtn.style.display = "inline-block";
+          }
+
+          // Refresh page to show new class
+          setTimeout(() => window.location.reload(), 1000);
+        } catch (err) {
+          console.error("❌ Error:", err);
+          alert(`Error: ${err.message}`);
+        }
+      };
+
+      // Global function to handle Add Student form submission
+      window.handleAddStudent = async function (event) {
+        if (event) event.preventDefault();
+
+        console.log("📝 Adding student...");
+
+        if (!window.supabaseClient) {
+          alert(
+            "⚠️ Database connection not available. Please refresh the page."
+          );
+          return;
+        }
+
+        try {
+          // Get current school ID
+          const currentSchoolId = localStorage.getItem("currentSchoolId");
+          if (!currentSchoolId) {
+            alert("⚠️ Please select a school first.");
+            return;
+          }
+
+          const classId = document.getElementById("studentClass").value;
+          const rollNumber = document.getElementById("studentRollNumber").value;
+
+          // Generate student ID: STU-SCHOOLCODE-CLASS-ROLL
+          const schoolCode = currentSchoolId.split("-").slice(1, 3).join("-"); // Get STATE-DIST
+          const classCode = classId.split("-").slice(-2).join("-"); // Get NUM-SECTION
+          const studentId = `STU-${schoolCode}-${classCode}-${rollNumber.padStart(
+            3,
+            "0"
+          )}`;
+
+          const studentData = {
+            student_id: studentId,
+            school_id: currentSchoolId,
+            class_id: classId,
+            first_name: document.getElementById("studentFirstName").value,
+            middle_name:
+              document.getElementById("studentMiddleName").value || null,
+            last_name: document.getElementById("studentLastName").value,
+            roll_number: rollNumber,
+            date_of_birth: document.getElementById("studentDOB").value || null,
+            gender: document.getElementById("studentGender").value || null,
+            parent_name:
+              document.getElementById("studentParentName").value || null,
+            parent_phone:
+              document.getElementById("studentParentPhone").value || null,
+            parent_email:
+              document.getElementById("studentParentEmail").value || null,
+            address: document.getElementById("studentAddress").value || null,
+          };
+
+          console.log("Student data:", studentData);
+
+          const { data, error } = await window.supabaseClient
+            .from("students")
+            .insert([studentData])
+            .select();
+
+          if (error) {
+            console.error("❌ Supabase error:", error);
+            alert(`Error adding student: ${error.message}`);
+            return;
+          }
+
+          console.log("✅ Student added successfully:", data);
+          alert(
+            `✅ Student ${studentData.first_name} ${studentData.last_name} added successfully!\nStudent ID: ${studentId}`
+          );
+
+          window.closeModal("addStudentModal");
+
+          // Refresh page to show new student
+          setTimeout(() => window.location.reload(), 1000);
+        } catch (err) {
+          console.error("❌ Error:", err);
+          alert(`Error: ${err.message}`);
+        }
+      };
+
+      // Load teachers for class assignment dropdown
+      window.loadTeachersForClass = async function () {
+        if (!window.supabaseClient) return;
+
+        try {
+          const currentSchoolId = localStorage.getItem("currentSchoolId");
+          if (!currentSchoolId) return;
+
+          const { data: teachers, error } = await window.supabaseClient
+            .from("teachers")
+            .select("*")
+            .eq("school_id", currentSchoolId);
+
+          if (error) {
+            console.error("Error loading teachers:", error);
+            return;
+          }
+
+          const select = document.getElementById("classTeacher");
+          if (select && teachers) {
+            select.innerHTML = '<option value="">No teacher assigned</option>';
+            teachers.forEach((teacher) => {
+              const option = document.createElement("option");
+              option.value = teacher.teacher_id;
+              option.textContent = `${teacher.first_name} ${teacher.last_name}${
+                teacher.subject ? ` - ${teacher.subject}` : ""
+              }`;
+              select.appendChild(option);
+            });
+          }
+        } catch (err) {
+          console.error("Error loading teachers:", err);
+        }
+      };
+
+      // Load classes for student assignment dropdown
+      window.loadClassesForStudent = async function () {
+        if (!window.supabaseClient) return;
+
+        try {
+          const currentSchoolId = localStorage.getItem("currentSchoolId");
+          if (!currentSchoolId) return;
+
+          const { data: classes, error } = await window.supabaseClient
+            .from("classes")
+            .select("*")
+            .eq("school_id", currentSchoolId)
+            .order("class_number", { ascending: true })
+            .order("section", { ascending: true });
+
+          if (error) {
+            console.error("Error loading classes:", error);
+            return;
+          }
+
+          const select = document.getElementById("studentClass");
+          if (select && classes) {
+            select.innerHTML = '<option value="">Select Class</option>';
+            classes.forEach((cls) => {
+              const option = document.createElement("option");
+              option.value = cls.class_id;
+              option.textContent = `Class ${cls.class_number}-${cls.section} (${cls.academic_year})`;
+              select.appendChild(option);
+            });
+          }
+        } catch (err) {
+          console.error("Error loading classes:", err);
+        }
+      };
+
+      // Hook into modal opening to load dropdowns
+      const originalOpenModal = window.openModal;
+      window.openModal = function (modalId) {
+        originalOpenModal(modalId);
+
+        // Load data when specific modals are opened
+        if (modalId === "addClassModal") {
+          window.loadTeachersForClass();
+        } else if (modalId === "addStudentModal") {
+          window.loadClassesForStudent();
+        }
+      };
+
+      // Check existing data and show appropriate buttons
+      window.checkAndShowManagementButtons = async function () {
+        const currentSchoolId = localStorage.getItem("currentSchoolId");
+        if (!currentSchoolId || !window.supabaseClient) return;
+
+        try {
+          // Check if teachers exist
+          const { data: teachers, error: teacherError } =
+            await window.supabaseClient
+              .from("teachers")
+              .select("teacher_id")
+              .eq("school_id", currentSchoolId)
+              .limit(1);
+
+          if (!teacherError && teachers && teachers.length > 0) {
+            // Show Add Class button if teachers exist
+            const addClassBtn = document.getElementById("addClassBtnRole");
+            if (addClassBtn) {
+              addClassBtn.style.display = "inline-block";
+            }
+
+            // Check if classes exist
+            const { data: classes, error: classError } =
+              await window.supabaseClient
+                .from("classes")
+                .select("class_id")
+                .eq("school_id", currentSchoolId)
+                .limit(1);
+
+            if (!classError && classes && classes.length > 0) {
+              // Show Add Student button if classes exist
+              const addStudentBtn =
+                document.getElementById("addStudentBtnRole");
+              if (addStudentBtn) {
+                addStudentBtn.style.display = "inline-block";
+              }
+            }
+          }
+        } catch (err) {
+          console.error("Error checking management buttons:", err);
+        }
+      };
+
+      // Global function to handle Add School form submission
+      window.handleAddSchoolSubmit = async function (event) {
+        if (event) event.preventDefault();
+
+        console.log("📝 Form submitted!");
+
+        const name = document.getElementById("newSchoolName").value.trim();
+        const state = document.getElementById("newSchoolState").value.trim();
+        const district = document
+          .getElementById("newSchoolDistrict")
+          .value.trim();
+        const location = document
+          .getElementById("newSchoolLocation")
+          .value.trim();
+
+        if (!name || !state || !district || !location) {
+          alert("Please fill in all fields");
+          return;
+        }
+
+        try {
+          if (!window.supabaseClient) {
+            alert("Supabase connection not ready. Please refresh the page.");
+            return;
+          }
+
+          const stateMap = {
+            Maharashtra: "MH",
+            Karnataka: "KA",
+            "Tamil Nadu": "TN",
+            Delhi: "DL",
+            Gujarat: "GJ",
+            Rajasthan: "RJ",
+          };
+          const stateCode =
+            stateMap[state] || state.substring(0, 2).toUpperCase();
+          const districtCode = district.substring(0, 3).toUpperCase();
+
+          // Get existing schools count
+          const { data: existingSchools } = await window.supabaseClient
+            .from("schools")
+            .select("id")
+            .eq("state", state)
+            .eq("district", district);
+
+          const serial = String((existingSchools?.length || 0) + 1).padStart(
+            4,
+            "0"
+          );
+          const schoolId = `SCH-${stateCode}-${districtCode}-${serial}`;
+
+          console.log("💾 Saving school with ID:", schoolId);
+
+          // Insert into Supabase
+          const { data, error } = await window.supabaseClient
+            .from("schools")
+            .insert([{ id: schoolId, name, location, district, state }])
+            .select();
+
+          if (error) throw error;
+
+          console.log("✅ School saved successfully!");
+
+          // Set this as the current school
+          localStorage.setItem("currentSchoolId", schoolId);
+
+          alert(`School "${name}" added successfully with ID: ${schoolId}`);
+          window.closeAddSchoolModal();
+          window.location.reload(); // Reload to show new school
+        } catch (error) {
+          console.error("❌ Error:", error);
+          alert(`Failed to add school: ${error.message}`);
+        }
+      };
+    </script>
+    <script src="module-loader.js"></script>
+    <script src="main.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+      async
+      onerror="console.warn('PDF.js failed to load, PDF viewing will be limited');"
+    ></script>
+
+    <!-- Gamification Script -->
+    <script>
+      // Gamification System
+      class GamificationSystem {
+        constructor() {
+
+          this.calendarMonth = new Date().getMonth();
+this.calendarYear = new Date().getFullYear();
+
+          this.xp = Number.parseInt(
+            localStorage.getItem("mygurukul_xp") || "0",
+            10
+          );
+          this.level = Number.parseInt(
+            localStorage.getItem("mygurukul_level") || "1",
+            10
+          );
+          this.streak = Number.parseInt(
+            localStorage.getItem("mygurukul_streak") || "0",
+            10
+          );
+          this.badges = JSON.parse(
+            localStorage.getItem("mygurukul_badges") || "[]"
+          );
+          this.coins = Number.parseInt(
+            localStorage.getItem("mygurukul_coins") || "0",
+            10
+          );
+          this.quests = JSON.parse(
+            localStorage.getItem("mygurukul_quests") || "[]"
+          );
+          this.activities = JSON.parse(
+            localStorage.getItem("mygurukul_activities") || "[]"
+          );
+          this.lastLoginDate =
+            localStorage.getItem("mygurukul_lastLogin") || null;
+          this.init();
+        }
+
+        init() {
+          this.updateStreak();
+          this.updateXPDisplay();
+          this.createParticles();
+          this.loadBadges();
+          this.loadLeaderboard();
+          this.loadQuests();
+          this.loadActivity();
+          this.loadDeadlines();
+          this.loadRewards();
+          this.loadCalendar();
+          this.updateNotificationDisplay();
+          this.setupEventListeners();
+
+          // Welcome notification
+          setTimeout(() => {
+            this.addNotification(
+              "Welcome! 🎉",
+              "Start your learning journey and earn XP!",
+              "success"
+            );
+          }, 2000);
+        }
+
+        setupEventListeners() {
+          // Quick Actions
+          document.querySelectorAll(".quick-action-card").forEach((card) => {
+            card.addEventListener("click", (e) => {
+              const action = e.currentTarget.dataset.action;
+              this.handleQuickAction(action);
+            });
+          });
+
+          // Refresh buttons
+          const refreshQuestsBtn = document.getElementById("refreshQuestsBtn");
+          if (refreshQuestsBtn) {
+            refreshQuestsBtn.addEventListener("click", () => this.loadQuests());
+          }
+
+          const refreshLeaderboardBtn = document.getElementById(
+            "refreshLeaderboardBtn"
+          );
+          if (refreshLeaderboardBtn) {
+            refreshLeaderboardBtn.addEventListener("click", () =>
+              this.loadLeaderboard()
+            );
+          }
+
+          // Leaderboard tabs
+          document.querySelectorAll("[data-leaderboard]").forEach((tab) => {
+            tab.addEventListener("click", (e) => {
+              document
+                .querySelectorAll("[data-leaderboard]")
+                .forEach((t) => t.classList.remove("active"));
+              e.target.classList.add("active");
+              this.loadLeaderboard(e.target.dataset.leaderboard);
+            });
+          });
+
+          // Notification bell
+          const notificationBell = document.getElementById("notificationBell");
+          const notificationCenter =
+            document.getElementById("notificationCenter");
+          if (notificationBell && notificationCenter) {
+            notificationBell.addEventListener("click", () => {
+              notificationCenter.classList.toggle("active");
+            });
+          }
+
+          // Close notification center when clicking outside
+          document.addEventListener("click", (e) => {
+            if (
+              notificationCenter &&
+              !notificationCenter.contains(e.target) &&
+              !notificationBell.contains(e.target) &&
+              notificationCenter.classList.contains("active")
+            ) {
+              notificationCenter.classList.remove("active");
+            }
+          });
+        }
+
+        addNotification(title, message, type = "info") {
+          const notifications = JSON.parse(
+            localStorage.getItem("mygurukul_notifications") || "[]"
+          );
+          const notification = {
+            id: Date.now(),
+            title,
+            message,
+            type,
+            time: new Date().toISOString(),
+            read: false,
+          };
+          notifications.unshift(notification);
+          if (notifications.length > 20) notifications.pop();
+          localStorage.setItem(
+            "mygurukul_notifications",
+            JSON.stringify(notifications)
+          );
+          this.updateNotificationDisplay();
+        }
+
+        updateNotificationDisplay() {
+          const notifications = JSON.parse(
+            localStorage.getItem("mygurukul_notifications") || "[]"
+          );
+          const unreadCount = notifications.filter((n) => !n.read).length;
+
+          const countElement = document.getElementById("notificationCount");
+          if (countElement) {
+            countElement.textContent = unreadCount;
+            countElement.style.display = unreadCount > 0 ? "flex" : "none";
+          }
+
+          const listElement = document.getElementById("notificationList");
+          if (listElement) {
+            listElement.innerHTML = notifications
+              .slice(0, 10)
+              .map((notif) => {
+                const timeAgo = this.getTimeAgo(new Date(notif.time));
+                return `
+              <div class="notification-item ${
+                notif.read ? "" : "unread"
+              }" data-notif-id="${notif.id}">
+                <div class="notification-title">${notif.title}</div>
+                <div class="notification-message">${notif.message}</div>
+                <div class="notification-time">${timeAgo}</div>
+              </div>
+            `;
+              })
+              .join("");
+
+            // Add click handlers
+            listElement
+              .querySelectorAll(".notification-item")
+              .forEach((item) => {
+                item.addEventListener("click", () => {
+                  const notifId = Number.parseInt(item.dataset.notifId, 10);
+                  const notif = notifications.find((n) => n.id === notifId);
+                  if (notif && !notif.read) {
+                    notif.read = true;
+                    localStorage.setItem(
+                      "mygurukul_notifications",
+                      JSON.stringify(notifications)
+                    );
+                    this.updateNotificationDisplay();
+                  }
+                });
+              });
+          }
+
+          const clearBtn = document.getElementById("clearNotificationsBtn");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              localStorage.setItem(
+                "mygurukul_notifications",
+                JSON.stringify([])
+              );
+              this.updateNotificationDisplay();
+            });
+          }
+        }
+
+        getTimeAgo(date) {
+          const seconds = Math.floor((new Date() - date) / 1000);
+          if (seconds < 60) return "Just now";
+          const minutes = Math.floor(seconds / 60);
+          if (minutes < 60) return `${minutes}m ago`;
+          const hours = Math.floor(minutes / 60);
+          if (hours < 24) return `${hours}h ago`;
+          const days = Math.floor(hours / 24);
+          return `${days}d ago`;
+        }
+
+        handleQuickAction(action) {
+          switch (action) {
+            case "continue-learning":
+              if (globalThis.app) {
+                globalThis.app.navigateToView("courseCatalog");
+              }
+              break;
+            case "take-quiz":
+              this.showToast("Find quizzes in your courses! 📝", "info");
+              break;
+            case "view-progress":
+              if (globalThis.app) {
+                globalThis.app.navigateToView("progress");
+              }
+              break;
+            case "join-forum":
+              if (globalThis.app) {
+                globalThis.app.navigateToView("forum");
+              }
+              break;
+          }
+        }
+
+        updateStreak() {
+          const today = new Date().toDateString();
+          if (this.lastLoginDate !== today) {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            if (this.lastLoginDate === yesterday.toDateString()) {
+              this.streak++;
+            } else if (this.lastLoginDate !== null) {
+              this.streak = 1;
+            } else {
+              this.streak = 1;
+            }
+            this.lastLoginDate = today;
+            localStorage.setItem("mygurukul_lastLogin", today);
+            localStorage.setItem("mygurukul_streak", this.streak.toString());
+          }
+
+          const streakContainer = document.getElementById("streakContainer");
+          const streakNumber = document.getElementById("streakNumber");
+          if (streakContainer && streakNumber) {
+            streakContainer.style.display = this.streak > 0 ? "block" : "none";
+            streakNumber.textContent = this.streak;
+          }
+        }
+
+        addXP(amount, reason = "") {
+          this.xp += amount;
+          this.coins += Math.floor(amount / 10); // Earn coins based on XP
+
+          // Add activity
+          if (reason) {
+            this.activities.unshift({
+              title: reason,
+              description: `You earned ${amount} XP!`,
+              time: "Just now",
+              icon: "✨",
+            });
+            if (this.activities.length > 10) this.activities.pop();
+            localStorage.setItem(
+              "mygurukul_activities",
+              JSON.stringify(this.activities)
+            );
+            this.loadActivity();
+          }
+
+          const xpNeeded = this.getXPForLevel(this.level);
+          if (this.xp >= xpNeeded) {
+            this.level++;
+            this.showLevelUp();
+          }
+
+          localStorage.setItem("mygurukul_xp", this.xp.toString());
+          localStorage.setItem("mygurukul_level", this.level.toString());
+          localStorage.setItem("mygurukul_coins", this.coins.toString());
+          this.updateXPDisplay();
+          this.loadRewards();
+          this.celebrate();
+        }
+
+        getXPForLevel(level) {
+          return level * 100;
+        }
+
+        updateXPDisplay() {
+          const xpNeeded = this.getXPForLevel(this.level);
+          const currentLevelXP = (this.level - 1) * 100;
+          const progress =
+            ((this.xp - currentLevelXP) / (xpNeeded - currentLevelXP)) * 100;
+
+          const levelBadge = document.getElementById("levelBadge");
+          const xpAmount = document.getElementById("xpAmount");
+          const xpBarFill = document.getElementById("xpBarFill");
+          const xpProgressText = document.getElementById("xpProgressText");
+
+          if (levelBadge) levelBadge.textContent = `Level ${this.level}`;
+          if (xpAmount) xpAmount.textContent = `${this.xp} XP`;
+          if (xpBarFill) {
+            xpBarFill.style.width = `${Math.min(progress, 100)}%`;
+          }
+          if (xpProgressText) {
+            xpProgressText.textContent = `${this.xp - currentLevelXP} / ${
+              xpNeeded - currentLevelXP
+            } XP`;
+          }
+        }
+
+        showLevelUp() {
+          const popup = document.getElementById("achievementPopup");
+          const icon = document.getElementById("achievementIcon");
+          const title = document.getElementById("achievementTitle");
+          const desc = document.getElementById("achievementDescription");
+
+          if (popup && icon && title && desc) {
+            icon.textContent = "🎉";
+            title.textContent = "Level Up!";
+            desc.textContent = `Congratulations! You've reached Level ${this.level}!`;
+            popup.classList.remove("hidden");
+
+            setTimeout(() => {
+              popup.classList.add("hidden");
+            }, 3000);
+          }
+
+          this.celebrate();
+        }
+
+        celebrate() {
+          this.createConfetti();
+        }
+
+        createConfetti() {
+          const container = document.getElementById("celebrationOverlay");
+          if (!container) return;
+
+          container.innerHTML = "";
+          for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.animationDelay = Math.random() * 0.5 + "s";
+            container.appendChild(confetti);
+          }
+
+          setTimeout(() => {
+            container.innerHTML = "";
+          }, 3000);
+        }
+
+        createParticles() {
+          const container = document.getElementById("particlesContainer");
+          if (!container) return;
+
+          // Create more particles for better effect
+          for (let i = 0; i < 50; i++) {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 20 + "s";
+            particle.style.width = Math.random() * 4 + 4 + "px";
+            particle.style.height = particle.style.width;
+            container.appendChild(particle);
+          }
+        }
+
+        loadBadges() {
+          const badges = [
+            {
+              id: "first_steps",
+              name: "First Steps",
+              icon: "👶",
+              xp: 10,
+              earned: this.badges.includes("first_steps"),
+            },
+            {
+              id: "quick_learner",
+              name: "Quick Learner",
+              icon: "⚡",
+              xp: 25,
+              earned: this.badges.includes("quick_learner"),
+            },
+            {
+              id: "dedicated",
+              name: "Dedicated",
+              icon: "🔥",
+              xp: 50,
+              earned: this.badges.includes("dedicated"),
+            },
+            {
+              id: "scholar",
+              name: "Scholar",
+              icon: "📚",
+              xp: 100,
+              earned: this.badges.includes("scholar"),
+            },
+            {
+              id: "master",
+              name: "Master",
+              icon: "👑",
+              xp: 200,
+              earned: this.badges.includes("master"),
+            },
+            {
+              id: "perfectionist",
+              name: "Perfectionist",
+              icon: "💯",
+              xp: 150,
+              earned: this.badges.includes("perfectionist"),
+            },
+          ];
+
+          const container = document.getElementById("badgesContainer");
+          if (!container) return;
+
+          container.innerHTML = badges
+            .map(
+              (badge) => `
+          <div class="badge-card ${
+            badge.earned ? "earned" : "locked"
+          }" data-badge-id="${badge.id}">
+            <div class="badge-icon">${badge.icon}</div>
+            <div class="badge-name">${badge.name}</div>
+            <div class="badge-xp">+${badge.xp} XP</div>
+          </div>
+        `
+            )
+            .join("");
+
+          // Update badge count
+          const badgeCount = document.getElementById("studentBadgesCount");
+          if (badgeCount) {
+            badgeCount.textContent = this.badges.length;
+          }
+        }
+
+        loadLeaderboard(type = "class") {
+          // Sample leaderboard data
+          const leaderboard = [
+            { name: "Rahul", xp: 1250, rank: 1 },
+            { name: "Priya", xp: 1100, rank: 2 },
+            { name: "Arjun", xp: 980, rank: 3 },
+            { name: "Sneha", xp: 850, rank: 4 },
+            { name: "You", xp: this.xp, rank: 5 },
+            { name: "Amit", xp: 720, rank: 6 },
+            { name: "Kavya", xp: 650, rank: 7 },
+          ]
+            .sort((a, b) => b.xp - a.xp)
+            .map((item, index) => ({
+              ...item,
+              rank: index + 1,
+            }));
+
+          const container = document.getElementById("leaderboardList");
+          if (!container) return;
+
+          container.innerHTML = leaderboard
+            .slice(0, 7)
+            .map(
+              (item) => `
+          <div class="leaderboard-item rank-${item.rank} ${
+                item.name === "You" ? "current-user" : ""
+              }">
+            <div class="leaderboard-rank">${item.rank}</div>
+            <div class="leaderboard-avatar">${item.name.charAt(0)}</div>
+            <div class="leaderboard-info">
+              <div class="leaderboard-name">${item.name} ${
+                item.name === "You" ? "⭐" : ""
+              }</div>
+              <div class="leaderboard-xp">${item.xp} XP</div>
+            </div>
+          </div>
+        `
+            )
+            .join("");
+        }
+
+        loadQuests() {
+          const today = new Date().toDateString();
+          const dailyQuests = [
+            {
+              id: "daily_login",
+              title: "Daily Login",
+              description: "Log in to MyGurukul today",
+              icon: "🌅",
+              xp: 10,
+              progress: this.lastLoginDate === today ? 1 : 0,
+              maxProgress: 1,
+              completed: this.lastLoginDate === today,
+            },
+            {
+              id: "complete_module",
+              title: "Complete a Module",
+              description: "Finish any course module",
+              icon: "📚",
+              xp: 25,
+              progress: 0,
+              maxProgress: 1,
+              completed: false,
+            },
+            {
+              id: "take_quiz",
+              title: "Take a Quiz",
+              description: "Complete any quiz with 80%+ score",
+              icon: "📝",
+              xp: 30,
+              progress: 0,
+              maxProgress: 1,
+              completed: false,
+            },
+            {
+              id: "streak_3",
+              title: "3-Day Streak",
+              description: "Maintain a 3-day learning streak",
+              icon: "🔥",
+              xp: 50,
+              progress: Math.min(this.streak, 3),
+              maxProgress: 3,
+              completed: this.streak >= 3,
+            },
+            {
+              id: "earn_100_xp",
+              title: "Earn 100 XP",
+              description: "Gain 100 XP in a single day",
+              icon: "⭐",
+              xp: 75,
+              progress: 0,
+              maxProgress: 100,
+              completed: false,
+            },
+          ];
+
+          const container = document.getElementById("questsContainer");
+          if (!container) return;
+
+          container.innerHTML = dailyQuests
+            .map((quest) => {
+              const progressPercent =
+                (quest.progress / quest.maxProgress) * 100;
+              return `
+            <div class="quest-card ${
+              quest.completed ? "completed" : ""
+            }" data-quest-id="${quest.id}">
+              <div class="quest-header">
+                <div class="quest-icon">${quest.icon}</div>
+                <div class="quest-xp">+${quest.xp} XP</div>
+              </div>
+              <div class="quest-title">${quest.title}</div>
+              <div class="quest-description">${quest.description}</div>
+              <div class="quest-progress">
+                <div class="quest-progress-fill" style="width: ${progressPercent}%"></div>
+              </div>
+              <div class="quest-progress-text">${quest.progress} / ${
+                quest.maxProgress
+              }</div>
+            </div>
+          `;
+            })
+            .join("");
+
+          // Add click handlers
+          container.querySelectorAll(".quest-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const questId = card.dataset.questId;
+              this.showToast(
+                "Keep learning to complete this quest! 🎯",
+                "info"
+              );
+            });
+          });
+        }
+
+        loadActivity() {
+          const activities = [
+            {
+              title: "Completed Module: Ancient India",
+              description: "You finished learning about Ancient India",
+              time: "2 hours ago",
+              icon: "✅",
+            },
+            {
+              title: "Earned Badge: Quick Learner",
+              description: "You completed 5 modules in a week!",
+              time: "1 day ago",
+              icon: "🏆",
+            },
+            {
+              title: "Level Up!",
+              description: "Congratulations! You reached Level 2",
+              time: "2 days ago",
+              icon: "🎉",
+            },
+            {
+              title: "Joined Discussion",
+              description: "You posted in the History Forum",
+              time: "3 days ago",
+              icon: "💬",
+            },
+            {
+              title: "Completed Quiz",
+              description: "You scored 95% on Ancient Civilizations Quiz",
+              time: "4 days ago",
+              icon: "📝",
+            },
+          ];
+
+          const container = document.getElementById("activityTimeline");
+          if (!container) return;
+
+          container.innerHTML = activities
+            .map(
+              (activity) => `
+          <div class="activity-item">
+            <div class="activity-header">
+              <div class="activity-title">${activity.icon} ${activity.title}</div>
+              <div class="activity-time">${activity.time}</div>
+            </div>
+            <div class="activity-description">${activity.description}</div>
+          </div>
+        `
+            )
+            .join("");
+        }
+
+        loadDeadlines() {
+          const deadlines = [
+            {
+              title: "History Essay Assignment",
+              course: "Ancient India",
+              dueDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
+              urgent: false,
+            },
+            {
+              title: "Science Project Submission",
+              course: "Physics",
+              dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+              urgent: false,
+            },
+            {
+              title: "Math Quiz",
+              course: "Algebra",
+              dueDate: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000),
+              urgent: true,
+            },
+          ];
+
+          const container = document.getElementById("deadlinesList");
+          if (!container) return;
+
+          container.innerHTML = deadlines
+            .map((deadline) => {
+              const daysLeft = Math.ceil(
+                (deadline.dueDate - Date.now()) / (24 * 60 * 60 * 1000)
+              );
+              const timeText =
+                daysLeft === 1
+                  ? "Tomorrow"
+                  : daysLeft === 0
+                  ? "Today"
+                  : `${daysLeft} days left`;
+
+              return `
+            <div class="deadline-card ${deadline.urgent ? "urgent" : ""}">
+              <div class="deadline-icon">${deadline.urgent ? "⚠️" : "📅"}</div>
+              <div class="deadline-content">
+                <div class="deadline-title">${deadline.title}</div>
+                <div class="deadline-meta">
+                  <span>${deadline.course}</span>
+                  <span class="deadline-time">⏰ ${timeText}</span>
+                </div>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+        }
+
+        loadRewards() {
+          const rewards = [
+            {
+              id: "avatar_frame_1",
+              name: "Golden Frame",
+              description: "Special avatar frame",
+              icon: "🖼️",
+              price: 100,
+            },
+            {
+              id: "theme_1",
+              name: "Dark Theme",
+              description: "Unlock dark mode theme",
+              icon: "🌙",
+              price: 150,
+            },
+            {
+              id: "badge_boost",
+              name: "XP Booster",
+              description: "2x XP for 1 day",
+              icon: "⚡",
+              price: 200,
+            },
+            {
+              id: "custom_title",
+              name: "Custom Title",
+              description: "Set a custom profile title",
+              icon: "✨",
+              price: 300,
+            },
+            {
+              id: "exclusive_badge",
+              name: "Exclusive Badge",
+              description: "Limited edition badge",
+              icon: "💎",
+              price: 500,
+            },
+          ];
+
+          const container = document.getElementById("rewardsGrid");
+          const coinsDisplay = document.getElementById("coinsAmount");
+
+          if (coinsDisplay) {
+            coinsDisplay.textContent = this.coins;
+          }
+
+          if (!container) return;
+
+          container.innerHTML = rewards
+            .map((reward) => {
+              const affordable = this.coins >= reward.price;
+              return `
+            <div class="reward-card ${
+              affordable ? "affordable" : "unaffordable"
+            }" data-reward-id="${reward.id}">
+              <div class="reward-icon">${reward.icon}</div>
+              <div class="reward-name">${reward.name}</div>
+              <div class="reward-description">${reward.description}</div>
+              <div class="reward-price">
+                <span class="coin-icon">🪙</span>
+                <span>${reward.price}</span>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+
+          // Add click handlers
+          container
+            .querySelectorAll(".reward-card.affordable")
+            .forEach((card) => {
+              card.addEventListener("click", () => {
+                const rewardId = card.dataset.rewardId;
+                const reward = rewards.find((r) => r.id === rewardId);
+                if (reward && this.coins >= reward.price) {
+                  this.coins -= reward.price;
+                  localStorage.setItem(
+                    "mygurukul_coins",
+                    this.coins.toString()
+                  );
+                  this.loadRewards();
+                  this.showToast(`You purchased ${reward.name}! 🎉`, "success");
+                }
+              });
+            });
+        }
+
+    loadCalendar() {
+  const container = document.getElementById("streakCalendar");
+  if (!container) return;
+
+  const today = new Date();
+  const currentMonth = this.calendarMonth;
+  const currentYear = this.calendarYear;
+
+  const firstDay = new Date(currentYear, currentMonth, 1);
+  const lastDay = new Date(currentYear, currentMonth + 1, 0);
+  const daysInMonth = lastDay.getDate();
+  const startingDayOfWeek = firstDay.getDay();
+
+  const learnedDays = JSON.parse(
+    localStorage.getItem("mygurukul_learnedDays") || "[]"
+  );
+
+  let calendarHTML = `
+    <div class="calendar-header">
+      <button class="calendar-nav" id="prevMonth">←</button>
+      <div class="calendar-month">
+        ${new Date(currentYear, currentMonth).toLocaleString("default", {
+          month: "long",
+          year: "numeric",
+        })}
+      </div>
+      <button class="calendar-nav" id="nextMonth">→</button>
+    </div>
+    <div class="calendar-grid">
+  `;
+
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  dayNames.forEach(day => {
+    calendarHTML += `<div class="calendar-day-header">${day}</div>`;
+  });
+
+  for (let i = 0; i < startingDayOfWeek; i++) {
+    calendarHTML += `<div class="calendar-day other-month"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+    const isLearned = learnedDays.includes(dateKey);
+    const isToday =
+      day === today.getDate() &&
+      currentMonth === today.getMonth() &&
+      currentYear === today.getFullYear();
+
+    let dayClass = "calendar-day";
+    if (isToday) dayClass += " today";
+    if (isLearned) dayClass += " learned";
+
+    const imgIndex = String(day).padStart(3, "0");
+    const bgImage = `dates_cal/${imgIndex}.png`;
+
+    calendarHTML += `
+      <div class="${dayClass}" style="
+        background-image: url('${bgImage}');
+        background-size: cover;
+        background-position: center;
+      ">
+        <span class="calendar-day-number">${day}</span>
+      </div>
+    `;
+  }
+
+  calendarHTML += "</div>";
+  container.innerHTML = calendarHTML;
+
+  // Navigation
+  document.getElementById("prevMonth")?.addEventListener("click", () => {
+    this.calendarMonth--;
+    if (this.calendarMonth < 0) {
+      this.calendarMonth = 11;
+      this.calendarYear--;
+    }
+    this.loadCalendar();
+  });
+
+  document.getElementById("nextMonth")?.addEventListener("click", () => {
+    this.calendarMonth++;
+    if (this.calendarMonth > 11) {
+      this.calendarMonth = 0;
+      this.calendarYear++;
+    }
+    this.loadCalendar();
+  });
+}
+
+
+        unlockBadge(badgeId) {
+          if (!this.badges.includes(badgeId)) {
+            this.badges.push(badgeId);
+            localStorage.setItem(
+              "mygurukul_badges",
+              JSON.stringify(this.badges)
+            );
+            this.showBadgeUnlock(badgeId);
+            this.loadBadges();
+
+            // Award XP for badge
+            const badgeXP =
+              {
+                first_steps: 10,
+                quick_learner: 25,
+                dedicated: 50,
+                scholar: 100,
+                master: 200,
+                perfectionist: 150,
+              }[badgeId] || 20;
+
+            this.addXP(badgeXP, `Badge Unlocked: ${badgeId}`);
+          }
+        }
+
+        markDayAsLearned() {
+          const today = new Date();
+          const dateKey = `${today.getFullYear()}-${String(
+            today.getMonth() + 1
+          ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+          const learnedDays = JSON.parse(
+            localStorage.getItem("mygurukul_learnedDays") || "[]"
+          );
+
+          if (!learnedDays.includes(dateKey)) {
+            learnedDays.push(dateKey);
+            localStorage.setItem(
+              "mygurukul_learnedDays",
+              JSON.stringify(learnedDays)
+            );
+            this.loadCalendar();
+            this.addXP(5, "Daily Learning");
+          }
+        }
+
+        showBadgeUnlock(badgeId) {
+          const badges = {
+            first_steps: {
+              icon: "👶",
+              name: "First Steps",
+              desc: "You completed your first module!",
+            },
+            quick_learner: {
+              icon: "⚡",
+              name: "Quick Learner",
+              desc: "You completed 5 modules in a week!",
+            },
+            dedicated: {
+              icon: "🔥",
+              name: "Dedicated",
+              desc: "You maintained a 7-day streak!",
+            },
+            scholar: {
+              icon: "📚",
+              name: "Scholar",
+              desc: "You completed 10 courses!",
+            },
+            master: {
+              icon: "👑",
+              name: "Master",
+              desc: "You reached Level 10!",
+            },
+            perfectionist: {
+              icon: "💯",
+              name: "Perfectionist",
+              desc: "You scored 100% on a quiz!",
+            },
+          };
+
+          const badge = badges[badgeId];
+          if (!badge) return;
+
+          const popup = document.getElementById("achievementPopup");
+          const icon = document.getElementById("achievementIcon");
+          const title = document.getElementById("achievementTitle");
+          const desc = document.getElementById("achievementDescription");
+
+          if (popup && icon && title && desc) {
+            icon.textContent = badge.icon;
+            title.textContent = badge.name;
+            desc.textContent = badge.desc;
+            popup.classList.remove("hidden");
+
+            setTimeout(() => {
+              popup.classList.add("hidden");
+            }, 3000);
+          }
+
+          this.celebrate();
+        }
+      }
+
+      // Initialize gamification when DOM is ready
+      let gamification;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          gamification = new GamificationSystem();
+          globalThis.gamification = gamification;
+
+          // Mark today as learned if user is active
+          setTimeout(() => {
+            gamification.markDayAsLearned();
+          }, 1000);
+        });
+      } else {
+        gamification = new GamificationSystem();
+        globalThis.gamification = gamification;
+
+        // Mark today as learned if user is active
+        setTimeout(() => {
+          gamification.markDayAsLearned();
+        }, 1000);
+      }
+
+      // Integration with main app - listen for module completions
+      document.addEventListener("moduleCompleted", (e) => {
+        if (globalThis.gamification) {
+          globalThis.gamification.addXP(25, "Module Completed");
+          globalThis.gamification.markDayAsLearned();
+
+          // Check for badge unlocks
+          const completedModules =
+            Number.parseInt(
+              localStorage.getItem("mygurukul_completedModules") || "0",
+              10
+            ) + 1;
+          localStorage.setItem(
+            "mygurukul_completedModules",
+            completedModules.toString()
+          );
+
+          if (completedModules === 1) {
+            globalThis.gamification.unlockBadge("first_steps");
+          } else if (completedModules === 5) {
+            globalThis.gamification.unlockBadge("quick_learner");
+          } else if (completedModules === 10) {
+            globalThis.gamification.unlockBadge("scholar");
+          }
+        }
+      });
+
+      // Listen for quiz completions
+      document.addEventListener("quizCompleted", (e) => {
+        if (globalThis.gamification && e.detail) {
+          const score = e.detail.score || 0;
+          const xpEarned = Math.floor(score / 10); // 10 XP per percentage point
+          globalThis.gamification.addXP(xpEarned, `Quiz Completed: ${score}%`);
+          globalThis.gamification.markDayAsLearned();
+
+          if (score === 100) {
+            globalThis.gamification.unlockBadge("perfectionist");
+          }
+        }
+      });
+
+      // Listen for streak updates
+      document.addEventListener("streakUpdated", (e) => {
+        if (globalThis.gamification && e.detail) {
+          const streak = e.detail.streak || 0;
+          if (streak === 3) {
+            globalThis.gamification.unlockBadge("dedicated");
+          }
+        }
+      });
+
+      // Helper function to show toast messages
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = `message-toast ${type}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.animation = "slideInUp 0.3s ease-out reverse";
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      globalThis.showToast = showToast;
+    </script>
+  </body>
+</html>
